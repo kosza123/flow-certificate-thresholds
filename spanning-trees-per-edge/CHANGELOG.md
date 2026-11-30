@@ -1,5 +1,21 @@
 # Changes
 
+## Version 2.2 (30 November 2026)
+
+Zenodo: [10.5281/zenodo.24683614](https://doi.org/10.5281/zenodo.24683614).
+
+* **New in the paper: Section 11 "Four-regular planar graphs"** and an unnumbered remark after Corollary 4. For a
+  connected loopless 4-regular planar multigraph with n >= 2 vertices and m = 2n edges,
+  log tau <= n (log(27/8) - 2/81) + 3 log n + 2 (Proposition 22), so tau^(1/m) <= 1.8145... + o(1). The bound is of
+  the type of McKay's upper bounds in terms of the numbers of short cycles (Theorems 3.8 and 3.12 of McKay 1983),
+  applied to the faces; the self-contained proof uses the Ihara-Bass formula. For this class it closes about half of
+  the gap between sqrt(27/8) and e^(2C/pi); it does not improve Corollary 4 for general planar graphs, and it is not
+  formalised in Lean.
+* **New files:** `verify/fourreg_check.py` and `verify/fourreg_check_multigraph.py` with their outputs: the trace
+  identity, the face count N_k >= 2k #{faces of length k} and the bound on simple planar graphs and on planar
+  multigraphs, and the limit for medial graphs of square grids.
+* Unchanged: every earlier statement and proof, the numbering of all earlier sections and results, both Lean packages.
+
 ## Version 2.1.1 (27 November 2026)
 
 Zenodo: [10.5281/zenodo.24579938](https://doi.org/10.5281/zenodo.24579938).

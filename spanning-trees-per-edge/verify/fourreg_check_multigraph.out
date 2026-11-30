@@ -1,0 +1,33 @@
+== constants ==
+sqrt(27/8)          = 1.83711730709
+exp(2C/pi)          = 1.79162281207
+exp((log(27/8)-2/81)/2) = 1.81457627498
+fraction of gap, bases: 0.495467  logs: 0.492333
+4C/pi               = 1.16624361612
+log(27/8)-2/81      = 1.1917039663  difference to 4C/pi = 0.0254604
+max over 2<=n<2000 of the tail-sum bound: 0.2824
+== multigraph tests (rotation system from subdivision; Euler checked) ==
+dipole (4 parallel edges)  n=   2 faces=[2] logtau=    1.3863 b1=    3.4410 b2=    5.6233 b3=    6.4628 ok=True bip=True trace=True Nk>=2kf_k=True
+doubled cycle C3           n=   3 faces=[2, 3] logtau=    2.4849 b1=    4.5947 b2=    8.1302 b3=    8.8709 ok=True bip=False trace=True Nk>=2kf_k=True
+doubled cycle C4           n=   4 faces=[2, 4] logtau=    3.4657 b1=    5.5778 b2=   10.0862 b3=   10.9257 ok=True bip=True trace=True Nk>=2kf_k=True
+doubled cycle C5           n=   5 faces=[2, 5] logtau=    4.3820 b1=    6.4972 b2=   11.7827 b3=   12.7868 ok=True bip=False trace=True Nk>=2kf_k=True
+fourreg_check_multigraph.py:104: RuntimeWarning: overflow encountered in power
+  S = np.sum(n*(1+(-1.0)**k)/(k*3.0**k))
+fourreg_check_multigraph.py:104: RuntimeWarning: overflow encountered in multiply
+  S = np.sum(n*(1+(-1.0)**k)/(k*3.0**k))
+doubled cycle C6           n=   6 faces=[2, 6] logtau=    5.2575 b1=    7.3727 b2=   13.3348 b3=   14.5255 ok=True bip=True trace=True Nk>=2kf_k=True
+doubled cycle C7           n=   7 faces=[2, 7] logtau=    6.1048 b1=    8.2205 b2=   14.7951 b3=   16.1797 ok=True bip=False trace=True Nk>=2kf_k=True
+two octahedra, cut vertex  n=  13 faces=[3, 4, 8] logtau=   12.8203 b1=   14.9363 b2=   24.5694 b3=   25.1870 ok=True bip=False trace=True Nk>=2kf_k=True
+dipole+octa, cut vertex    n=   9 faces=[2, 3, 4, 7] logtau=    8.3561 b1=   10.4719 b2=   18.5507 b3=   19.3170 ok=True bip=False trace=True Nk>=2kf_k=True
+medial(grid 2x2) multigraph n=   4 faces=[2, 4] logtau=    3.4657 b1=    5.5778 b2=   10.0862 b3=   10.9257 ok=True bip=True trace=True Nk>=2kf_k=True
+medial(grid 3x3) multigraph n=  12 faces=[2, 3, 4, 8] logtau=   12.0432 b1=   14.1591 b2=   22.7425 b3=   23.7552 ok=True bip=False trace=True Nk>=2kf_k=True
+medial(grid 4x4) multigraph n=  24 faces=[2, 3, 4, 12] logtau=   25.3143 b1=   27.4302 b2=   38.9252 b3=   40.1351 ok=True bip=False trace=True Nk>=2kf_k=True
+medial(icosahedron)        n=  30 faces=[3, 5] logtau=   32.9732 b1=- b2=   47.1152 b3=   47.9547 ok=True bip=False trace=True Nk>=2kf_k=True
+== medial graphs of L x L square grids (planar multigraphs with 4 corner digons) ==
+   L      n   logtau/n   face-bound/n(no log)   4C/pi= 1.1662436  log(27/8)-2/81= 1.191704
+  10    180   1.128874   1.178398
+  20    760   1.148956   1.185953
+  40   3120   1.158023   1.189037
+  80  12640   1.162261   1.190421
+ 160  50880   1.164290   1.191075
+Richardson extrapolation of logtau/n in 1/L from L=80,160: 1.16632

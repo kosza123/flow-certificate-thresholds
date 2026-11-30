@@ -1,0 +1,9 @@
+octahedron             n=   6 logtau=   5.9506 boundA=  14.0811 holds=True | per-vertex logtau/n=0.99177 vs bound-without-log/n=1.11763 | IharaBass=True NB>=2kf_k=True
+antiprism4             n=   8 logtau=   8.1685 boundA=  17.3275 holds=True | per-vertex logtau/n=1.02106 vs bound-without-log/n=1.13615 | IharaBass=True NB>=2kf_k=True
+antiprism5             n=  10 logtau=  10.3173 boundA=  20.3145 holds=True | per-vertex logtau/n=1.03173 vs bound-without-log/n=1.14068 | IharaBass=True NB>=2kf_k=True
+antiprism8             n=  16 logtau=  16.5619 boundA=  28.5943 holds=True | per-vertex logtau/n=1.03512 vs bound-without-log/n=1.14228 | IharaBass=True NB>=2kf_k=True
+antiprism12            n=  24 logtau=  24.6668 boundA=  38.9499 holds=True | per-vertex logtau/n=1.02778 vs bound-without-log/n=1.14232 | IharaBass=True NB>=2kf_k=True
+antiprism20            n=  40 logtau=  40.5764 boundA=  58.7595 holds=True | per-vertex logtau/n=1.01441 vs bound-without-log/n=1.14232 | IharaBass=True NB>=2kf_k=True
+medial(icosahedron)    n=  30 logtau=  32.9732 boundA=  47.1152 holds=True | per-vertex logtau/n=1.09911 vs bound-without-log/n=1.16372 | IharaBass=True NB>=2kf_k=True
+medial(dodecahedron)   n=  30 logtau=  32.9732 boundA=  47.1152 holds=True | per-vertex logtau/n=1.09911 vs bound-without-log/n=1.16372 | IharaBass=True NB>=2kf_k=True
+constants: per-edge Lemma A 1.814576274979604 general 1.8371173070873836 conjectured 1.7916228120695934

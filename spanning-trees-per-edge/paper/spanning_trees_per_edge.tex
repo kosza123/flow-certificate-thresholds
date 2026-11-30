@@ -14,6 +14,7 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remarkun}{Remark}
 
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\cC}{\mathcal{C}}
@@ -26,8 +27,8 @@
 \title[Spanning trees per edge]{Spanning Trees per Edge:\\ A Sharp Bound and a Question of Kenyon\\[4pt] {\normalfont\large with a Lean~4 formalisation of the bound and of its sharpness}}
 \author{Filip Majchrzak}
 \address{Independent researcher, Poland (SAPIO MORPHEUS project)}
-\thanks{ORCID 0009-0007-3475-8900. Version 2.1.1, 27 November 2026, archived at Zenodo, \href{https://doi.org/10.5281/zenodo.24579938}{doi:10.5281/zenodo.24579938}. Version 2.1 of 26 November 2026: \href{https://doi.org/10.5281/zenodo.24562023}{doi:10.5281/zenodo.24562023}. Version 2.0 of 25 November 2026: \href{https://doi.org/10.5281/zenodo.24523144}{doi:10.5281/zenodo.24523144}. Version 1.0 of 24 November 2026 remains available at \href{https://doi.org/10.5281/zenodo.24504455}{doi:10.5281/zenodo.24504455}; all versions: \href{https://doi.org/10.5281/zenodo.24504454}{doi:10.5281/zenodo.24504454}. Changes in version 2: Section~\ref{sec:second}, the Lean package \code{lean-kenyon}, and the paragraphs on the status of verification; Sections 2--9 are unchanged. Changes in version 2.1: Remark~\ref{rem:bits}, Question~(1), the paragraph on context and possible applications, the record of an independent reproduction, and a third example in the Lean package ($\tau(K_4)=16$); apart from the new remark, the statements and their proofs are unchanged. Changes in version 2.1.1: after checking McKay's paper \cite{McKay} against the original, the results of McKay and of Lyons are attributed separately (the paragraph after Corollary~\ref{cor:sup}, the new paragraph \emph{What is due to whom}, the proof of Proposition~\ref{prop:sharp} and Section~\ref{sec:lit}); no statement or proof is changed. Text licensed CC BY 4.0; code Apache-2.0.}
-\date{27 November 2026}
+\thanks{ORCID 0009-0007-3475-8900. Version 2.2, 30 November 2026, archived at Zenodo, \href{https://doi.org/10.5281/zenodo.24683614}{doi:10.5281/zenodo.24683614}. Version 2.1.1 of 27 November 2026: \href{https://doi.org/10.5281/zenodo.24579938}{doi:10.5281/zenodo.24579938}. Version 2.1 of 26 November 2026: \href{https://doi.org/10.5281/zenodo.24562023}{doi:10.5281/zenodo.24562023}. Version 2.0 of 25 November 2026: \href{https://doi.org/10.5281/zenodo.24523144}{doi:10.5281/zenodo.24523144}. Version 1.0 of 24 November 2026 remains available at \href{https://doi.org/10.5281/zenodo.24504455}{doi:10.5281/zenodo.24504455}; all versions: \href{https://doi.org/10.5281/zenodo.24504454}{doi:10.5281/zenodo.24504454}. Changes in version 2: Section~\ref{sec:second}, the Lean package \code{lean-kenyon}, and the paragraphs on the status of verification; Sections 2--9 are unchanged. Changes in version 2.1: Remark~\ref{rem:bits}, Question~(1), the paragraph on context and possible applications, the record of an independent reproduction, and a third example in the Lean package ($\tau(K_4)=16$); apart from the new remark, the statements and their proofs are unchanged. Changes in version 2.1.1: after checking McKay's paper \cite{McKay} against the original, the results of McKay and of Lyons are attributed separately (the paragraph after Corollary~\ref{cor:sup}, the new paragraph \emph{What is due to whom}, the proof of Proposition~\ref{prop:sharp} and Section~\ref{sec:lit}); no statement or proof is changed. Changes in version 2.2: an unnumbered remark after Corollary~\ref{cor:planar} and Section~\ref{sec:fourreg}, a bound for $4$-regular planar graphs of the type of McKay's bounds in terms of short cycles (not formalised in Lean), with the corresponding sentences in the abstract, in Section~\ref{sec:lit}, in Question~(2), in the status of verification and in the statement on the use of AI; the numbering of all earlier sections and results is unchanged. Text licensed CC BY 4.0; code Apache-2.0.}
+\date{30 November 2026}
 
 \begin{document}
 
@@ -43,7 +44,9 @@ the bound improves the constant $1.8393$ of Stoimenow slightly, to $1.8371$; the
 $1.7916$ remains open, and no argument that ignores planarity can go below $\sqrt{27/8}$. The proof compares
 $G$ with its universal cover, uses a known closed formula for the tree entropy of the cover, and bounds it edge
 by edge through one concavity step and an explicit one-variable inequality.
-Both statements are formalised in Lean~4 with Mathlib (new in this version): the bound for every finite multigraph, and the fact that no smaller base suffices. The formal proof follows a second route, described in Section~\ref{sec:second}: it keeps the edge inequality but replaces the universal cover by a comparison of Green functions and a tangent inequality for $\log\det$, and it proves the lower bound for the supremum on an explicit family of graphs instead of quoting McKay and Lyons. The numerical inequalities are also certified by interval arithmetic, and the theorem was confirmed exhaustively for all multigraphs with at most $14$ edges.
+Both statements are formalised in Lean~4 with Mathlib (since version~2): the bound for every finite multigraph, and the fact that no smaller base suffices. The formal proof follows a second route, described in Section~\ref{sec:second}: it keeps the edge inequality but replaces the universal cover by a comparison of Green functions and a tangent inequality for $\log\det$, and it proves the lower bound for the supremum on an explicit family of graphs instead of quoting McKay and Lyons. The numerical inequalities are also certified by interval arithmetic, and the theorem was confirmed exhaustively for all multigraphs with at most $14$ edges.
+Version~2.2 adds a remark: for loopless $4$-regular planar multigraphs, a bound of McKay's type in terms of the
+faces gives $\tau(G)^{1/m}\le1.8145\ldots+o(1)$.
 \end{abstract}
 
 \maketitle
@@ -137,6 +140,17 @@ from~(a): the Tait graph of $K$ is planar with $k$ edges, and $\det(K)$ is a sig
 small. Its interest is that $\tht$ is exact for general graphs, so it marks the limit of every method that does
 not use planarity.
 
+\begin{remarkun}[$4$-regular planar graphs]
+For $4$-regular planar graphs the faces improve the base. If $G$ is a connected loopless $4$-regular planar
+multigraph with $n\ge2$ vertices and $m=2n$ edges, then
+$\log\tau(G)\le n\bigl(\log\frac{27}{8}-\frac{2}{81}\bigr)+3\log n+2$ (Section~\ref{sec:fourreg}), so
+$\tau(G)^{1/m}\le1.8145\ldots+o(1)$. For this class this closes about half of the gap between $\sqrt{27/8}$ and
+$e^{2C/\pi}$. It does not improve Corollary~\ref{cor:planar} for general planar graphs, because we have no
+reduction to the $4$-regular case, and it is not formalised in Lean. The bound is of the type of McKay's upper
+bounds in terms of the numbers of short cycles \cite[Theorems~3.8 and~3.12]{McKay}, applied to the faces. A
+limited web and arXiv search did not find this planar consequence stated, and it may well be known.
+\end{remarkun}
+
 \begin{corollary}\label{cor:current}
 Let $\Lambda_m$ be the largest value of $1/|I|$ over the nonzero branch currents $I$ of planar networks of $m$ unit
 resistors, with a unit current fed through two terminals on a common face, and let $c=\lim\Lambda_m^{1/m}$ be the
@@ -193,7 +207,7 @@ the end of the paper). We therefore state exactly what has been checked and how.
   standard axioms of Lean and Mathlib, and are replayed by the kernel checker. They follow the route of
   Section~\ref{sec:second}, not the proof of Sections \ref{sec:red}--\ref{sec:proof}.
   \emph{Not formalised:} Proposition~\ref{prop:sharp} in its generality (the lower bound is proved for an explicit
-  family of graphs, see Section~\ref{sec:second}); Corollaries \ref{cor:planar} and \ref{cor:current}; the equality
+  family of graphs, see Section~\ref{sec:second}); Corollaries \ref{cor:planar} and \ref{cor:current}; Section~\ref{sec:fourreg} (new in version~2.2); the equality
   statement of Remark~\ref{rem:eq}; and the lemmas of Sections \ref{sec:cover}--\ref{sec:compare} in the form
   stated there, namely that hitting probabilities on the universal cover satisfy the first-step relations, the
   closed formula (Lemma~\ref{lem:formula}) and Lemmas \ref{lem:mtt} and \ref{lem:compare}. The formal proof does
@@ -538,7 +552,9 @@ bound as a conjecture. The formula of Lemma~\ref{lem:formula} is in \cite{BBGSS}
 is the covariance system (2.5) of \cite{Watanabe} (with unit weights, at energy $0$).
 
 The search described in this section was made for version~1 and concerns Theorem~\ref{thm:main} and the first
-proof. It was not repeated or extended for the second proof of Section~\ref{sec:second}.
+proof. It was not repeated or extended for the second proof of Section~\ref{sec:second}. For regular graphs McKay
+\cite{McKay} also gives upper bounds in terms of the numbers of short cycles; Section~\ref{sec:fourreg} (version~2.2)
+applies a bound of this type to the faces of $4$-regular planar graphs, after a limited search.
 
 \section{Questions}
 
@@ -549,7 +565,7 @@ multigraphs for $m\le22$ were computed by Mar\'in~\cite{Marin}. Structural resul
 Lean (maximum degree at most $5$; for $m\ge6$ double edges only between vertices of degree $4$; a simple maximiser
 exists if and only if $m\notin\{2,4\}$), are in~\cite{M3}.
 \textup{(2)} The planar supremum. Since $\tht$ is exact for general graphs, a planar improvement must use faces,
-that is, short cycles of the graph and of its dual. \textup{(3)} Is $\tau(G)\le\tht^{\,m}$ true with a
+that is, short cycles of the graph and of its dual (for $4$-regular planar graphs see Section~\ref{sec:fourreg}). \textup{(3)} Is $\tau(G)\le\tht^{\,m}$ true with a
 polynomial saving in $m$, as in McKay's bound for regular graphs?
 
 \section{A second proof, formalised in Lean~4}\label{sec:second}
@@ -768,6 +784,82 @@ steps. \textup{(3)} The route was found while formalising the theorem and has be
 the AI agents that wrote it, not by an external expert.
 \end{remark}
 
+\section{Four-regular planar graphs}\label{sec:fourreg}
+In this section $G$ is a connected loopless $4$-regular multigraph with $n\ge2$ vertices and $m=2n$ edges. A
+\emph{dart} is an edge with an orientation; there are $2m$ darts. The non-backtracking matrix $B$ is indexed by
+darts: $B_{d,d'}=1$ if the head of $d$ is the tail of $d'$ and $d'$ is not the reverse of $d$, and $B_{d,d'}=0$
+otherwise. Put $N_k=\operatorname{tr}B^k$. It counts the sequences of darts $d_1,\dots,d_k$ with
+$B_{d_j,d_{j+1}}=1$ for all $j$, indices taken modulo $k$ (closed, cyclically non-backtracking dart sequences with
+a marked first dart); in particular $N_k\ge0$.
+
+\begin{proposition}\label{prop:fourreg}
+With $K=n^4$,
+\[
+  \log\tau(G)\;\le\;n\log\tfrac{27}{8}-\sum_{k=1}^{K}\frac{N_k}{k\,3^k}+3\log n+2 .
+\]
+If moreover $G$ is cellularly embedded in the sphere, with faces $f$ of facial-walk lengths $\ell_f$, then
+\[
+  \log\tau(G)\;\le\;n\log\tfrac{27}{8}-2\sum_f3^{-\ell_f}+3\log n+2\;\le\;n\Bigl(\log\tfrac{27}{8}-\tfrac{2}{81}\Bigr)+3\log n+2 .
+\]
+\end{proposition}
+
+\noindent The first inequality is the non-backtracking form of the comparison of $G$ with its universal cover. It
+is of the same type as McKay's upper bounds in terms of the numbers of short cycles \cite[Theorems~3.8
+and~3.12]{McKay}; McKay works with simple graphs and notes that his results extend to multigraphs. We give a
+self-contained proof with explicit constants.
+
+\begin{proof}
+Let $4=\lambda_1>\lambda_2\ge\dots\ge\lambda_n\ge-4$ be the eigenvalues of the adjacency matrix $A$ (entries count
+parallel edges), and let $\mu_i,\nu_i$ be the roots of $x^2-\lambda_ix+3$; for $i=1$ they are $3$ and $1$. By the
+matrix-tree theorem $\tau(G)=\frac1n\prod_{i\ge2}(4-\lambda_i)$, and $4-\lambda_i=3(1-\mu_i/3)(1-\nu_i/3)$. By
+the Ihara--Bass formula (see \cite{KotaniSunada}; the standard proof applies verbatim to loopless multigraphs),
+$\det(I-uB)=(1-u^2)^{m-n}\det\bigl((1+3u^2)I-uA\bigr)$. Taking logarithms and comparing coefficients gives
+\[
+  N_k=(m-n)\bigl(1+(-1)^k\bigr)+\sum_{i=1}^n\bigl(\mu_i^k+\nu_i^k\bigr)\qquad(k\ge1).
+\]
+
+\emph{Spectral gap.} Let $a=4-\lambda_2$ and let $x\perp\mathbf 1$ be a unit eigenvector for $\lambda_2$. Then
+$\max_v x_v-\min_v x_v\ge\max_v|x_v|\ge n^{-1/2}$. Along a path of length $r\le n-1$ from a maximum to a minimum,
+the Cauchy--Schwarz inequality gives $n^{-1/2}\le\sqrt{r\,x^{\mathsf T}(4I-A)x}=\sqrt{ra}$, hence $a\ge1/(n(n-1))$.
+
+\emph{Size of the roots.} Let $i\ge2$, so that $\lambda_i\le4-a$. If $|\lambda_i|\le2\sqrt3$, the roots are complex
+conjugate with $|\mu_i|=|\nu_i|=\sqrt3$. If $2\sqrt3<\lambda_i\le4-a$, then $a<1$, both roots are real and positive,
+the smaller one is at most $\sqrt3$, and since $(4-a)^2-12\le(2-2a)^2$ the larger one is at most
+$\frac12(4-a+2-2a)=3-\frac32a$. If $\lambda_i<-2\sqrt3$, both roots are real and negative, and their absolute values
+are at most $3$, because they multiply to $3$ and add up to $|\lambda_i|\le4$. So every $z\in\{\mu_i/3,\nu_i/3\}$
+with $i\ge2$ satisfies $|z|\le\max(3^{-1/2},1-a/2)$ or $-1\le z<0$.
+
+\emph{Truncation.} Write $\log(1-z)=-\sum_{k\ge1}z^k/k$. If $|z|\le\max(3^{-1/2},1-a/2)$, the tail after $k=K$
+has modulus at most $|z|^{K+1}/((K+1)(1-|z|))$, which is at most $2n^2e^{-(K+1)/(2n^2)}/(K+1)$ or $2.4/(K+1)$. If
+$-1\le z<0$, the series alternates with terms of decreasing modulus, so the tail is at most $1/(K+1)$. With $K=n^4$
+the $2(n-1)$ tails add up to at most $1$, and therefore
+\[
+  \log\tau(G)\le-\log n+(n-1)\log3-\sum_{k=1}^{K}\frac1{k\,3^k}\sum_{i\ge2}\bigl(\mu_i^k+\nu_i^k\bigr)+1 .
+\]
+By the trace formula and $m-n=n$, $\sum_{i\ge2}(\mu_i^k+\nu_i^k)=N_k-3^k-1-n(1+(-1)^k)$. Now
+$\sum_{k\le K}1/k\le1+4\log n$, $\sum_{k\le K}3^{-k}/k\le\log\frac32$, $n\sum_{k\le K}(1+(-1)^k)/(k3^k)\le n\log\frac98$
+and $(n-1)\log3+n\log\frac98=n\log\frac{27}8-\log3$. Together these give the first inequality, even with $2-\log2$ in
+place of $2$.
+
+\emph{Faces.} Each face of length $\ell$ lies to the left of exactly $\ell$ darts and to the right of exactly
+$\ell$ darts. For a dart $d$, going around the face to the left of $d$ according to the rotation system gives a
+closed walk of length $\ell_f$ starting with $d$. It is cyclically non-backtracking, because every degree is at
+least $2$. Going around the face to the right of $d$ gives a second such walk starting with $d$. The two differ in
+their second dart, because every degree is at least $3$, and walks starting with different darts are different.
+Hence $N_k\ge2k\,\#\{f:\ell_f=k\}$. Since every $N_k\ge0$ and every $\ell_f\le4n\le K$, we get
+$\sum_{k\le K}N_k/(k3^k)\ge2\sum_f3^{-\ell_f}$, which is the second inequality. Finally, by Euler's formula there
+are $n+2$ faces, with $\sum_f\ell_f=2m=4n$, and convexity of $3^{-x}$ gives
+$\sum_f3^{-\ell_f}\ge(n+2)\,3^{-4n/(n+2)}\ge n/81$.
+\end{proof}
+
+\noindent As a check, the trace identity, the bound $N_k\ge2k\,\#\{f:\ell_f=k\}$ and the second inequality were
+evaluated on the octahedron, on five antiprisms with $8$ to $40$ vertices, on the medial graph of the icosahedron
+and on planar multigraphs (doubled cycles, a dipole, medial graphs of small square grids, which contain digons).
+For medial graphs of $L\times L$ square grids, which are locally like $\mathbb Z^2$, $\frac1n\log\tau$ tends to
+$4C/\pi=1.1662\ldots$, the tree entropy of $\mathbb Z^2$ per vertex \cite{Lyons}, while the face bound
+$\log\frac{27}{8}-\frac2n\sum_f3^{-\ell_f}$ tends to $\log\frac{27}{8}-\frac{2}{81}=1.1917\ldots$. The difference,
+about $0.0255$ per vertex, comes from closed non-backtracking walks that are not facial.
+
 \appendix
 \section{Computer-assisted parts and verification package}\label{app:num}
 
@@ -832,6 +924,9 @@ SAPIO MORPHEUS project uses models from OpenAI and Anthropic.
   by an AI agent based on Anthropic's Claude; every step is checked by Lean. The definitions and the final
   statements were also read in the Lean source by the author's AI assistants, including a system from a second
   developer. This is not an external expert review.
+\item The remark on $4$-regular planar graphs (Section~\ref{sec:fourreg}, version~2.2) was found by an AI agent of
+  the same project and checked independently by two further AI agents of the project (the proof step by step,
+  separate numerical checks and the literature comparison).
 \item The author selected the direction, directed the work and made the publication decisions, and takes
   responsibility for the content.
 \end{itemize}
@@ -861,6 +956,8 @@ this manuscript or the formalisation at the time of writing.
   \textbf{76} (1996), 272--291; arXiv:math/9411215.
 \bibitem{Kostochka} A.~V.~Kostochka, \emph{The number of spanning trees in graphs with a given degree sequence},
   Random Structures Algorithms \textbf{6} (1995), 269--274.
+\bibitem{KotaniSunada} M.~Kotani, T.~Sunada, \emph{Zeta functions of finite graphs}, J.\ Math.\ Sci.\ Univ.\ Tokyo
+  \textbf{7} (2000), 7--25.
 \bibitem{Lyons} R.~Lyons, \emph{Asymptotic enumeration of spanning trees}, Combin.\ Probab.\ Comput.\ \textbf{14}
   (2005), 491--522; arXiv:math/0212165.
 \bibitem{M2} F.~Majchrzak, \emph{Two-port substitution and the growth of the smallest current in planar networks}

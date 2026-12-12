@@ -24,10 +24,18 @@
 \newcommand{\Lam}{\Lambda}
 
 \title[Two-port substitution and the smallest current in planar networks]{Two-Port Substitution and the Growth\\ of the Smallest Current in Planar Networks}
+\makeatletter
+\g@addto@macro\@setauthors{\par\vspace{6pt}{\centering\normalfont\small\mdseries Written by SAPIO MORPHEUS, the AI research system designed and built by the author,\\ under the author's direction; see \emph{Author contributions and use of AI} at the end.\par}}
+\makeatother
 \author{Filip Majchrzak}
 \address{Independent researcher, Poland (SAPIO MORPHEUS project)}
-\thanks{ORCID 0009-0007-3475-8900. Version 1.0, 24 November 2026. Text licensed CC BY 4.0; code Apache-2.0.}
-\date{24 November 2026}
+\thanks{ORCID 0009-0007-3475-8900. Version 1.1, 12 December 2026, archived at Zenodo,
+\href{https://doi.org/10.5281/zenodo.24497700}{doi:10.5281/zenodo.24497700}. Version 1.0 (24 November 2026) was
+released only in the repository \url{https://github.com/kosza123/flow-certificate-thresholds}. Version 1.1 adds the
+upper bound $1.8371$ (from \cite{ST}), Corollary~\ref{cor:kenyon} on Kenyon's first problem, a second independent
+exact-arithmetic check and a rebuild of the Lean package, three references, and the note on page~1; the other
+results are unchanged. Text licensed CC BY 4.0; code Apache-2.0.}
+\date{12 December 2026}
 
 \begin{document}
 
@@ -44,7 +52,11 @@ obtain
  c\;\ge\;1.7194145\ldots,
 \]
 above the golden ratio $1.618\ldots$ given by the Fibonacci tiling, which is the only lower witness we found in the
-literature. The best upper bound known to us is $1.8393$, due to Stoimenow. The substitution lemma, the matrix
+literature. The best upper bound known to us is $\sqrt{27/8}=1.8371\ldots$, from the author's bound on the number
+of spanning trees per edge, which is formalised in Lean but not refereed; the best published bound is $1.8393$, due
+to Stoimenow. As a consequence of the construction, the best constant $C$ in Kenyon's lower bound $C\log_2b$ for
+the number of squares needed to tile an $a\times b$ rectangle with coprime integer sides $a<b$ is at most $1.2790$; the Fibonacci
+tilings give $1.4404$. The substitution lemma, the matrix
 form, the iteration and the resulting growth bound are formalised in Lean~4 with Mathlib; the planarity of the
 iterated networks, the positivity of the matrix and the hypotheses of the Fekete step are explicit hypotheses
 there. The claims about the two explicit networks are checked in exact arithmetic. We do not
@@ -86,18 +98,23 @@ be the largest number of spanning trees of a planar multigraph with at most $n$ 
 \[
 \mathcal U_n\;\le\;\Lam_n\;\le\;\mathcal P_n\;\le\;T_n .
 \]
-Conway \cite{Conway} and Kenyon \cite{Kenyon} obtain bounds with base $2$. Fomin \cite{Fomin} gives an elementary
+Conway \cite{Conway} and Kenyon \cite{Kenyon} obtain bounds with base $2$; Perrier \cite{Perrier} recently gave a
+linear-algebraic proof of a bound of this type. Fomin \cite{Fomin} gives an elementary
 proof of $T_n\le\vartheta^n$ with $\vartheta=1.8637065\ldots$, the largest root of $x^3-x^2-3$, and deduces that
 an integer rectangle with a unit square and longest side at least $\vartheta^n$ needs at least $n$ squares.
 (See also Bu and Pan \cite{BuPan} for a related determinant bound.) Stoimenow \cite{Stoimenow} proved a bound which, as quoted in \cite{CKPknots}, gives $T_n\le\delta^n$, where
 $\delta=1.8393\ldots$ is the real root of $x^3=x^2+x+1$; we rely on that quotation and have not read the original.
+The author's preprint \cite{ST} proves $\tau(G)<(27/8)^{m/2}$ for every finite multigraph $G$ with $m\ge1$ edges,
+with a complete Lean formalisation of this bound; hence $T_n<1.8371^n$. That preprint has not been refereed.
 Keleti, Lacina, Liu, Liu and Tuir\'an Rangel \cite{Keleti} prove $\mathcal P_n\le4^n$ and note that the Fibonacci
 tiling shows that $4$ cannot be replaced by anything below the golden ratio.
 
 For the tiling quantities $\mathcal U_n$ and $\mathcal P_n$ we found in these papers no lower witness above the
 golden ratio and no definition of a growth constant. For spanning trees the question is classical: Kenyon
 \cite[Problem~2]{Kenyon} asks for the supremum of $\tau(G)^{1/m}$ over planar graphs with $m$ edges and notes that
-the square grid gives about $1.79$, so that the supremum lies in $(1.79,2)$.
+the square grid gives about $1.79$, so that the supremum lies in $(1.79,2)$. His Problem~1 asks for the best
+constants in his bounds on the least number of squares needed to tile a $p\times q$ rectangle with coprime sides;
+Corollary~\ref{cor:kenyon} concerns the constant in the lower bound.
 
 \subsection*{Results}
 \begin{enumerate}
@@ -111,10 +128,13 @@ the square grid gives about $1.79$, so that the supremum lies in $(1.79,2)$.
 \item \textbf{Transposition.} A role swap followed by planar duality realises $N_X^{\T}$ with the same number of
   edges, so $c\ge\sigma_{\max}(N_X)^{1/(q-1)}$ whenever $N_X$ is positive (Theorem~\ref{thm:C}).
 \item \textbf{A bound.} $c\ge1.7194145\ldots$ from an explicit $23$-edge gadget (Section~\ref{sec:numbers}).
+\item \textbf{Kenyon's first problem.} The best constant $C_K$ with $f(p,q)\ge C_K\log_2q$ for the least number
+  $f(p,q)$ of squares tiling a $p\times q$ rectangle with coprime sides satisfies $1.1396<C_K\le1.2790$
+  (Corollary~\ref{cor:kenyon}).
 \item \textbf{Formalisation.} The substitution lemma, the matrix form, composition, iteration and the growth bound
   are checked in Lean~4 (Section~\ref{sec:lean}).
 \end{enumerate}
-The constant therefore lies in $[1.7194,\,1.8393]$. Its exact value is open.
+The constant therefore lies in $[1.7194,\,1.8371]$. Its exact value is open.
 
 \section{The two-port matrix}\label{sec:matrix}
 
@@ -167,7 +187,8 @@ $W/\ell$.
 Up to sign conventions, $N_X$ is the transmission (chain, or $ABCD$) matrix of the reciprocal two-port $H-e$ of
 circuit theory: its entries are $S/|Q|$, $(SP-Q^2)/|Q|$, $1/|Q|$ and $P/|Q|$, and $\det N_X=1$ expresses
 reciprocity. The cascade rule behind Lemma~\ref{lem:iter} and the matrix identities of Theorem~\ref{thm:C} (port
-reversal and duality) are classical in that setting. What we use is that these operations are realised by planar
+reversal and duality) are classical in that setting. Two-port networks and their response matrices have also been
+used for tilings by rectangles \cite{Shirokovskikh}. What we use is that these operations are realised by planar
 networks of unit resistors with a controlled number of edges.
 \end{remark}
 
@@ -295,7 +316,10 @@ Note that $\operatorname{tr}(N_XN_X^{\T})$ is the sum of the squares of the entr
 \section{Explicit gadgets and the bound}\label{sec:numbers}
 
 The numbers for $H_7$ and $X_{23}$ below were computed in exact rational arithmetic, by two separately written
-programs. The catalogue table is a floating-point computation.
+programs, both in the archive: \code{verify/verify\_gadgets.py} and \code{verify/independent\_check.py}, the second
+written for version~1.1 without reading the first. The second program also checks that the tilings of $H_7$ and
+$X_{23}$ are perfect and simple, and it recomputes the matrices of the search gadgets of orders $21$ to $29$ stored in
+\code{verify/gadgets.json}; none of them beats $X_{23}$. The catalogue table is a floating-point computation.
 
 \subsection*{An $11$-edge example}
 Let $H_7$ have vertices $0,\dots,6$ and edges
@@ -350,7 +374,39 @@ terminals on a common face, and matrix $M^{\T}$. The networks $X_{23}\circ(X_{23
 its square ($89$ edges) are simple and planar with terminals on a common face, and their observed currents are
 exactly $1/24\,189\,825\,343$ and $1/550\,019\,993\,314\,869\,718\,360$, as predicted by the matrix products;
 both denominators equal the numbers of spanning trees. The bound holds a fortiori for $\mathcal P_n$ and $T_n$.
-Since these gadgets have $\kappa=1$, it also holds for $\mathcal U_n$.
+It also holds for $\mathcal U_n$, because these gadgets have $\kappa=1$. Indeed, write $F(G)$ for the number of
+spanning forests of $G$ with two components separating the terminals. Counting spanning trees and these forests
+according to their restriction to the inserted network shows that, when $Y$ is substituted for the observed edge of
+$X$, the pair $(F,\tau)$ of the result is $M_X$ applied to $(F(Y),\tau(Y))$; a single edge has $(F,\tau)=(1,1)$.
+With $\kappa=1$ the matrices $M$ and $N$ coincide, so the iterated networks have $\tau=y_k$ and observed current
+$1/y_k$, and their tilings, scaled by $\tau$, have integer sides and a unit square.
+
+\subsection*{Kenyon's first problem}
+For coprime integers $1\le p<q$ let $f(p,q)$ be the least number of squares in a tiling of a $p\times q$ rectangle.
+Kenyon \cite[Theorem~1]{Kenyon} proves $f(p,q)\ge\max\{q/p,\log_2q\}$ and constructs tilings with fewer than
+$q/p+C_1\log_2p$ squares; his Problem~1 asks for the best constants. Let $C_K$ be the largest constant such that
+$f(p,q)\ge C_K\log_2q$ for all coprime $1\le p<q$.
+
+\begin{corollary}\label{cor:kenyon}
+$1.1396<2/\log_2(27/8)\le C_K\le1/\log_2\bigl(\sigma_{\max}(N_{X_{23}})^{1/22}\bigr)=1.27890\ldots$
+\end{corollary}
+\begin{proof}
+Lower bound. Take a tiling of the $p\times q$ rectangle by $m$ squares and scale it by the least factor $\lambda>0$
+that makes all sides integers. Since $\lambda p$ and $\lambda q$ are integers and $\gcd(p,q)=1$, $\lambda$ is a
+positive integer, so the longest side of the scaled rectangle is at least $q$. Hence
+$q\le\mathcal P_m\le T_m<(27/8)^{m/2}$ by \cite{ST}, that is, $m>2\log_2q/\log_2(27/8)$.
+
+Upper bound. Let $N=N_{X_{23}}$ and $(x_k,y_k)^{\T}=(NN^{\T})^k(1,1)^{\T}$, and let $G_k$ be the network obtained
+by alternating $X_{23}$ and $(X_{23}^\dagger)^\ast$, $k$ times each, as in Theorem~\ref{thm:C}; it has $44k+1$
+edges. By the argument above for $\mathcal U_n$, its tiling, scaled by $\tau(G_k)=y_k$, is a $y_k\times x_k$ rectangle tiled by at
+most $44k+1$ integer squares. Since $NN^{\T}$ is an integer matrix of determinant~$1$,
+$\gcd(x_k,y_k)=\gcd(1,1)=1$. Hence $f(p,q)\le44k+1$ for $p=\min(x_k,y_k)$ and $q=\max(x_k,y_k)$, while
+$\max(x_k,y_k)\ge y_k\ge a\,\sigma_{\max}(N)^{2k}$ for some $a>0$. Letting $k\to\infty$ gives
+$C_K\le22/\log_2\sigma_{\max}(N)$.
+\end{proof}
+For comparison, Kenyon's argument gives $C_K\ge1$, the bounds of Fomin and Stoimenow give $C_K\ge1.1133$ and
+$C_K\ge1.1374$, and the Fibonacci tilings give $C_K\le1/\log_2\frac{1+\sqrt5}2=1.4404$. For $k=1,\dots,5$ the
+pairs $(x_k,y_k)$ above are coprime and give $f/\log_2\max(x_k,y_k)\le1.3046,\ 1.2918,\ 1.2875,\ 1.2854,\ 1.2841$.
 
 \section{Lean formalisation}\label{sec:lean}
 
@@ -396,7 +452,9 @@ The package builds without \code{sorry}. The $21$ theorems listed in \code{scrip
 statements of the table that are not in that list (checked separately), depend only on the axioms
 \code{propext}, \code{Classical.choice} and \code{Quot.sound}. Every module is replayed by \code{leanchecker}.
 The file \code{growth-constant/VERIFICATION\_CLEANROOM.txt} of the archive records the outputs of a build from an
-empty directory with a freshly downloaded Mathlib.
+empty directory with a freshly downloaded Mathlib (24 November 2026); for version~1.1 the build was repeated in the
+same way in a new container, with the same result (\code{growth-constant/VERIFICATION\_v1.1.md}). The Lean sources
+are unchanged since version~1.0.
 
 \section{Status of the claims and open questions}
 
@@ -407,20 +465,22 @@ empty directory with a freshly downloaded Mathlib.
 classical& Kirchhoff's laws; the matrix-tree theorem; transmission matrices of two-ports, their cascade rule,
 port reversal and duality; planar duality; the correspondence with squared rectangles \cite{BSST}; Fekete's
 lemma; the Fibonacci tiling\\
-prior work& upper bounds $2$ \cite{Conway,Kenyon}, $1.8638$ \cite{Fomin} and $1.8393$ \cite{Stoimenow};
+prior work& upper bounds $2$ \cite{Conway,Kenyon}, $1.8637$ \cite{Fomin}, $1.8393$ \cite{Stoimenow} and, by the
+author, $1.8371$ \cite{ST};
 $\mathcal P_n\le4^n$ \cite{Keleti}; Kenyon's question on the spanning-tree constant; the catalogue of squared
 rectangles \cite{Anderson}, which contains the tiling of $H_7$\\
 possibly new& the growth constant $c$ of the ratio (longest side)/(smallest square) and its existence; the use of
 two-port matrices with the exponent $1/(q-1)$ (Theorem~\ref{thm:B}, Proposition~\ref{prop:A}); the realisation of
 the transposed matrix by a planar gadget with the same number of edges (Theorem~\ref{thm:C}); a lower bound above
-the golden ratio; the Lean development\\
+the golden ratio; the bound on Kenyon's constant $C_K$ (Corollary~\ref{cor:kenyon}); the Lean development\\
 \bottomrule
 \end{tabularx}
 \end{center}
-Our literature search was limited (web searches and the full texts of \cite{Kenyon,Fomin,Keleti}). The method is
+Our literature search was limited (web searches, arXiv searches, and the full texts of
+\cite{Kenyon,Fomin,Keleti,Perrier,Shirokovskikh}; repeated on 12 December 2026). The method is
 elementary, and we would be grateful for references to earlier occurrences. We do not claim priority.
 
-\textbf{Open questions.} (1) The value of $c$; we have $1.7194\le c\le1.8393$. (2) Let
+\textbf{Open questions.} (1) The value of $c$; we have $1.7194\le c\le1.8371$. (2) Let
 $c_\tau=\lim T_n^{1/n}$. Kenyon asked for this constant \cite[Problem~2]{Kenyon}; the conjecture
 $c_\tau=e^{2C/\pi}=1.7916\ldots$, with $C$ Catalan's constant, is attributed to him in \cite{CKPknots} and is
 also stated by Fomin \cite{Fomin}. Is $c=c_\tau$? Heuristically, networks with nearly the maximal number of
@@ -437,10 +497,14 @@ SAPIO MORPHEUS project uses models from OpenAI and Anthropic.
   $X_{23}$, the Lean formalisation and this manuscript were produced by AI agents based on Anthropic's Claude.
 \item An independent AI referee checked the proofs and recomputed the numerical claims with separate code; it
   found Theorem~\ref{thm:C}.
+\item For version~1.1 a further AI agent based on Anthropic's Claude rechecked the numbers with a newly written
+  program, rebuilt the Lean package from an empty directory, repeated the literature search and added the upper
+  bound from \cite{ST} and Corollary~\ref{cor:kenyon}.
 \item The author selected the problem, directed the work and made the publication decisions, and takes
   responsibility for the content.
 \end{itemize}
-In line with common publication policies, AI systems are not listed as authors.
+In line with common publication policies, AI systems are not listed as authors. Version~1.1 names SAPIO MORPHEUS,
+the author's AI research system, on the first page as the AI that wrote the paper.
 
 \begin{thebibliography}{99}
 \bibitem{Anderson} S.~Anderson, \emph{Catalogues of simple perfect squared rectangles}, \url{www.squaring.net}
@@ -450,7 +514,7 @@ In line with common publication policies, AI systems are not listed as authors.
 \bibitem{BuPan} A.~Bu, Y.~Pan, \emph{Planarity via spanning tree number: a linear-algebraic criterion}, SIAM J.\
   Discrete Math.\ \textbf{39} (2025), 728--751.
 \bibitem{CKPknots} A.~Champanerkar, I.~Kofman, J.~S.~Purcell, \emph{Geometrically and diagrammatically maximal
-  knots}, arXiv:1411.7915v4 (2018).
+  knots}, J.\ London Math.\ Soc.\ (2) \textbf{94} (2016), 883--908; arXiv:1411.7915.
 \bibitem{Conway} J.~H.~Conway, \emph{Mrs Perkins's quilt}, Proc.\ Cambridge Philos.\ Soc.\ \textbf{60} (1964),
   363--368.
 \bibitem{Fekete} M.~Fekete, \emph{\"Uber die Verteilung der Wurzeln bei gewissen algebraischen Gleichungen mit
@@ -463,6 +527,13 @@ In line with common publication policies, AI systems are not listed as authors.
   \textbf{76} (1996), 272--291.
 \bibitem{M1} F.~Majchrzak, \emph{Machine-checked flow-certificate thresholds for planar graphs using
   rotation-system certificates}, Zenodo (2026), doi:10.5281/zenodo.24496271.
+\bibitem{Perrier} P.~Perrier, \emph{An algebraic approach to the arithmetic of square tilings}, arXiv:2605.01944
+  (2026).
+\bibitem{Shirokovskikh} S.~Shirokovskikh, \emph{Transformations of 2-port networks and tiling by rectangles},
+  Discrete Math.\ \textbf{348} (2025), 114419.
+\bibitem{ST} F.~Majchrzak, \emph{Spanning trees per edge: a sharp bound and a question of Kenyon, with a Lean~4
+  formalisation of the bound and of its sharpness}, Zenodo (2026), version~2.4,
+  doi:10.5281/zenodo.25027741; all versions doi:10.5281/zenodo.24504454.
 \bibitem{Stoimenow} A.~Stoimenow, \emph{Maximal determinant knots}, Tokyo J.\ Math.\ \textbf{30} (2007),
   73--97.
 \end{thebibliography}

@@ -3,8 +3,11 @@
 Second note of the SAPIO MORPHEUS project by Filip Majchrzak. It lives in this repository because its Lean package
 imports one module of the first development (`PlanarCore.Fekete`).
 
-- Paper: [`paper/twoport_growth.pdf`](paper/twoport_growth.pdf), with LaTeX source.
-- Zenodo: this note has not been deposited; it is available only in this repository.
+- Paper: [`paper/twoport_growth.pdf`](paper/twoport_growth.pdf), with LaTeX source (version 1.1, 12 December 2026).
+- Zenodo: version 1.1, DOI [10.5281/zenodo.24497700](https://doi.org/10.5281/zenodo.24497700); all versions, DOI
+  [10.5281/zenodo.24497699](https://doi.org/10.5281/zenodo.24497699). The Zenodo archive also contains the further
+  verification files cited in version 1.1 (`verify/independent_check.py`, `VERIFICATION_v1.1.md`). Version 1.0
+  (24 November 2026) was released only in this repository.
 
 ## The result in one paragraph
 
@@ -13,7 +16,9 @@ of `1/|I|` over nonzero branch currents. Equivalently, `Λ_q` is the largest rat
 a rectangle tiled by at most `q` squares. The limit `c = lim Λ_q^(1/q)` exists. Every network `X` with a marked edge
 has a 2×2 matrix `N_X` of determinant 1 with `c ≥ ρ(N_X)^(1/(q−1))`, and `c` is the supremum of these numbers. An
 explicit 23-edge network gives **`c ≥ 1.7194145…`**, above the golden ratio of the Fibonacci tiling. The best upper
-bound known to us is 1.8393 (Stoimenow). We do not claim priority; see the paper for what is classical.
+bound known to us is √(27/8) = 1.8371…, from the author's bound on the number of spanning trees per edge, which is
+formalised in Lean but not refereed; the best published bound is 1.8393 (Stoimenow). We do not claim priority; see
+the paper for what is classical.
 
 ## Contents
 

@@ -3,7 +3,7 @@
 # Machine-checked flow-certificate thresholds for planar graphs
 
 Lean 4 formalisation and paper: *Machine-Checked Flow-Certificate Thresholds for Planar Graphs Using
-Rotation-System Certificates* by Filip Majchrzak (SAPIO MORPHEUS project).
+Rotation-System Certificates* by [Filip Majchrzak](https://filip-majchrzak.fmajchrzak.chatgpt.site/) (SAPIO MORPHEUS project).
 
 - Paper: [`paper/flow_certificate_thresholds.pdf`](paper/flow_certificate_thresholds.pdf), with its LaTeX source in `paper/`.
 - Source code: <https://github.com/kosza123/flow-certificate-thresholds>.

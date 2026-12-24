@@ -1,0 +1,82 @@
+version: v0.4
+project:
+  name: "Exact shared cost tolerance in two circulation networks from a genus-zero rotation system"
+  description: >-
+    Let a finite connected multigraph carry a unit electrical feed from s to t
+    with unit resistances. Given a genus-zero rotation-system certificate and an
+    edge e carrying nonzero current, we construct a pair of circulation networks
+    on a common topology using the graph and its dual. The circulations must
+    agree on all observed arcs. We prove that the smallest common additive gap
+    from their separate minimum costs is |N|/(D + |N|), where D is the positive
+    integer determinant of the reduced Laplacian and the current on e is N/D.
+    This includes a proof of the current formula and derives the dual linear
+    constraints from the rotation system.
+  authors: ["Filip Majchrzak"]
+  responsible_maintainers: ["Filip Majchrzak"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO, math.OC]
+  msc2020: [05C21, 05C10, 90C35]
+sources:
+  - title: "Machine-Checked Flow-Certificate Thresholds for Planar Graphs Using Rotation-System Certificates"
+    authors: ["Filip Majchrzak"]
+    type: paper
+    id: "10.5281/zenodo.25027726"
+    location: "https://doi.org/10.5281/zenodo.25027726"
+    relationship: formalizes
+    note: >-
+      Theorem 1 in its certified formulation. We use exactly the two networks
+      and common additive tolerance of the paper. We select the integer
+      determinant formulation. The proof does not identify a determinant or
+      numerator with a spanning-tree count.
+    author_endorsement: participated
+related_formalizations:
+  - id: "https://github.com/kosza123/flow-certificate-thresholds/tree/62e3bf8e1d246ce3df570215317808881a2dc3ca/PlanarCore"
+    relationship: builds-on
+    note: >-
+      Port of the author's public PlanarCore development at the linked revision.
+      The proof also accompanies the paper in the Lean archive v1.1.0.
+      Only the dependency closure of PlanarCore.Final is included. This is
+      the same proof with public Lean modules and a comparison interface.
+status:
+  scope: >-
+    The two fully specified networks are compared on each fixed nonzero-current
+    edge under a unit terminal feed. Planarity is supplied as a genus-zero rotation
+    certificate. The topological characterization of planar graphs, a minimization
+    over triples of terminals and edges, and the matrix-tree interpretation are
+    outside the submitted claim.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "PalomarFlow.threshold_certified"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["Anthropic Claude", "OpenAI Codex"]
+      framework: "SAPIO MORPHEUS"
+      tool_setup: >-
+        As documented in the paper, agents under Filip Majchrzak's direction
+        developed the mathematics and Claude Code produced the original
+        formalization, numerical checks and manuscript. OpenAI Codex prepared
+        the module port, statement, metadata and comparison files.
+  notes: >-
+    Filip Majchrzak selected the problem, directed the work and made the
+    publication decisions. Proof counts refer to the Solution and its
+    dependencies. Challenge contains a deliberate statement-only placeholder.
+fidelity:
+  divergences: >-
+    The graph has n + 1 vertices, q labelled edges and f + 1 faces.
+    The orientation of the dual is fixed by darts and reversed jointly
+    with the primal wherever the initial current is negative. The graph
+    may have loops and parallel edges. A nonzero observed current is required.
+review:
+  status: self-assessed
+  notes: >-
+    The earlier verification reports cover the author's source development.
+    This module port requires separate mechanical checks. No external
+    human peer review or priority determination is claimed.

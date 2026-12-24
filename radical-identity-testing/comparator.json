@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PalomarRit.besicovitchPrimes",
+    "PalomarRit.exists_root_galoisField",
+    "PalomarRit.rit_main_density_only_size",
+    "PalomarRit.admissible_character_sum_norm_le",
+    "PalomarRit.admissiblePrimeDensity_from_progressions",
+    "PalomarRit.basicSampler_density_from_progressions",
+    "PalomarRit.basicSampler_error_of_detection_count"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

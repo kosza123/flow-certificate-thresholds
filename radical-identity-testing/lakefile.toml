@@ -1,0 +1,33 @@
+name = "RadicalIdentityTesting"
+defaultTargets = ["Rit", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "a6b5aff9c06c92731993815d424d92521d08d94c"
+
+[[lean_lib]]
+name = "Rit"
+roots = ["RitRoots", "RitCircuit", "RitNorm", "RitBesicovitch", "RitFree", "RitDensity", "RitMain",
+  "RitReduction", "RitOrder", "RitExamples", "RitBesicovitchProof", "RitNormBound", "RitSLP",
+  "RitDensityOnly", "RitOrderNorm", "RitExamplesDensityOnly",
+  "RitPrimeDensity",
+  "RitSmallConductor",
+  "RitCharacterProduct",
+  "RitDensityFromProgressions",
+  "RitSamplingScale",
+  "RitResidueClasses",
+  "RitDyadicSquares",
+  "RitSamplingProbability",
+  "RitSamplerDensity",
+  "RitSamplingCombined",
+  "RitCRTCharacter"]
+
+[[lean_lib]]
+name = "RitAxioms"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

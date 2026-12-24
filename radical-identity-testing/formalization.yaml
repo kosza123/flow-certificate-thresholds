@@ -1,0 +1,254 @@
+version: v0.4
+project:
+  name: Radical identity testing modulo random primes with a density reduction and error bound
+  description: Given a normalized presentation of real radicals and explicit size bounds σ, the
+    algebraic test preserves zero at every prime and detects a nonzero circuit value on at least
+    θK − 3σ·4^σ indices if the admissible fraction is at least θ. The proof includes Besicovitch's
+    prime case and existence of the requisite roots over the quadratic finite field. This revision
+    derives the sampler's θ = 1/(2(σ+1) log x) for a uniform exponential cutoff from an explicit
+    prime-in-progressions estimate of Thorner and Zaman. No GRH assumption is used. A key unconditional
+    step bounds the norm of the sum of a Dirichlet character over the admissible classes by one
+    third of their cardinality when a prime at least five divides the conductor. The numerical error
+    bound after repeated trials is conditional on a stated single-trial inequality. The analytic
+    input, normalization procedure, probabilistic implementation and running time remain outside
+    the formalization.
+  authors:
+  - Filip Majchrzak
+  license: Apache-2.0
+  responsible_maintainers:
+  - Filip Majchrzak
+classification:
+  arxiv:
+  - cs.CC
+  - math.NT
+  - cs.SC
+  msc2020:
+  - 68Q25
+  - 68W20
+  - 11J72
+  - 11Y16
+  - 12E20
+  - 03B35
+  - 11N13
+sources:
+- title: Radical identity testing is in coRP
+  authors:
+  - Filip Majchrzak
+  id: 10.5281/zenodo.25557363
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25557363
+  relationship: formalizes
+  note: Preprint v1.6.0 with the published Lean supplements. The earlier algebraic formalization
+    includes the prime case of Besicovitch, finite-field roots, coherent presentations, norm bounds
+    and the finite count of detecting candidates. The v1.6.0 supplement adds the character and prime-count
+    arguments for the basic RIT sampler and the amplification inequality. The scope of the compared
+    results is narrower than the title of the preprint.
+  author_endorsement: participated
+- title: On the linear independence of fractional powers of integers
+  authors:
+  - A. S. Besicovitch
+  id: 10.1112/jlms/s1-15.1.3
+  type: paper
+  location: J. London Math. Soc. 15 (1940), 3-6; the case of distinct primes
+  relationship: independently-proves
+  note: 'Only the prime case is formalized, and by a standard argument that is not Besicovitch''s
+    original proof: minimal binomials of real radicals, vanishing traces of irrational radicals,
+    and q-adic valuations.'
+  author_endorsement: n/a
+- title: Identity testing for radical expressions
+  authors:
+  - Nikhil Balaji
+  - Klara Nosan
+  - Mahsa Shirmohammadi
+  - James Worrell
+  id: 10.1145/3531130.3533331
+  type: paper
+  location: Proc. 37th Annual ACM/IEEE Symposium on Logic in Computer Science (LICS 2022), pp. 1-11;
+    arXiv:2202.07961
+  relationship: background
+  note: Formulates and studies the problem; gives the coNP bound under GRH that the source preprint
+    improves. No result of this paper is formalized here, and no endorsement is claimed.
+- title: Refinements to the prime number theorem for arithmetic progressions
+  authors:
+  - Jesse Thorner
+  - Asif Zaman
+  id: 10.1007/s00209-023-03414-3
+  type: paper
+  location: Math. Z. 306 (2024); Corollary 1.4 and Remark 1.5
+  relationship: background
+  note: Corollary 1.4 and Remark 1.5 supply the estimate represented by the explicit premise ProgressionEstimate.
+    Its proof and the paper-to-premise specialization are external.
+related_formalizations:
+- id: https://doi.org/10.5281/zenodo.24663993
+  relationship: builds-on
+  note: The algebraic part comes from rit-lean-v1.1.zip in this deposit. Its prior Palomar port
+    adds module headers, public imports, exposure attributes and one additional Mathlib import,
+    and moves Circuit.size and Circuit.maxConst to RitCircuit.
+- id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000013&version=1
+  relationship: builds-on
+  note: Retains all three statements of version 1 and their proof development, with revised explanatory
+    text. This version extends the density and arithmetic error analysis.
+- id: https://doi.org/10.5281/zenodo.25557363
+  relationship: builds-on
+  note: All eleven additional proof modules derive from the Lean supplement of v1.6.0. They are
+    adapted to the Lean module system. Details appear in README.md.
+status:
+  scope: The three prior theorems are retained. The four additional compared theorems cover a conductor-dependent
+    character sum bound, a uniform prime count conditional on ProgressionEstimate, the corresponding
+    sampler density with log bounds, and an error inequality assuming the detection count and a
+    single-trial lower bound. The seven deliberate Challenge holes are excluded from proof counts.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: PalomarRit.besicovitchPrimes
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: PalomarRit.exists_root_galoisField
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: PalomarRit.rit_main_density_only_size
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
+  - declaration: PalomarRit.admissible_character_sum_norm_le
+    file: Solution.lean
+    comparator_config: comparator.json
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  - declaration: PalomarRit.admissiblePrimeDensity_from_progressions
+    file: Solution.lean
+    comparator_config: comparator.json
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    literature_dependencies:
+    - statement: The explicit ProgressionEstimate assumption on residue class weights and exceptional
+        zero data.
+      source: Thorner and Zaman, Corollary 1.4 and Remark 1.5, as specialized in the RIT preprint.
+  - declaration: PalomarRit.basicSampler_density_from_progressions
+    file: Solution.lean
+    comparator_config: comparator.json
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    literature_dependencies:
+    - statement: The explicit ProgressionEstimate assumption on residue class weights and exceptional
+        zero data.
+      source: Thorner and Zaman, Corollary 1.4 and Remark 1.5, as specialized in the RIT preprint.
+  - declaration: PalomarRit.basicSampler_error_of_detection_count
+    file: Solution.lean
+    comparator_config: comparator.json
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI ChatGPT/Codex
+    - Anthropic Claude
+    framework: SAPIO MORPHEUS
+    tool_setup: SAPIO MORPHEUS, a research program designed and built by Filip Majchrzak, steers
+      general-purpose AI models through fixed procedures; Lean 4, Mathlib and agent coding tools.
+      Exact model revisions are not tracked here.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: agent environments
+    prompting_notes: Human direction and verification requirements; independent formalization and
+      checks.
+  spend_usd: not tracked
+  notes: Filip Majchrzak designed SAPIO MORPHEUS, directed the work and made the publication decisions.
+    AI agents developed the proofs, experiments, manuscript and Lean files under his direction.
+    Claude assisted with the original Palomar port. OpenAI Codex prepared this update, including
+    the module adaptation, wrappers and documentation. No claim is made about historical priority
+    or relative system performance.
+fidelity:
+  divergences: The algebraic statement uses GaloisField p 2, expression trees, prescribed normalized
+    input data and a bound 3σ·4^σ. The density specialization uses size s = σ and t for the dyadic
+    exponent. The analytic estimate and the one-trial probability inequality are hypotheses in their
+    respective results. The formalization does not establish the running time, sample independence,
+    normalization algorithm, primality test, general nested-radical case or coRP membership.
+review:
+  status: self-assessed
+  notes: The earlier algebraic port was verified in Palomar version 1. The source v1.6.0 supplement
+    reports a separate Lean and con-leche replay of the unported development. These checks do not
+    certify the new module adaptation, which requires its own Comparator run. No external human
+    peer review is claimed.
+alignment:
+  namespace: PalomarRit
+  statements:
+  - source: Theorem 2.3 (Besicovitch, prime case)
+    lean: PalomarRit.besicovitchPrimes
+    module: Solution
+    status: proved
+    note: Wrapper of Rit.besicovitchPrimes (RitBesicovitchProof).
+  - source: Lemmas 3.2 and 3.3 (existence of the D-th roots in the field with p^2 elements); Section
+      9
+    lean: PalomarRit.exists_root_galoisField
+    module: Solution
+    status: proved
+    note: Wrapper of Rit.exists_root_galoisField (RitRoots); stated for GaloisField p 2.
+  - source: Propositions 4.1 and 4.2 with the counting step of Theorem 6.1; Section 9
+    lean: PalomarRit.rit_main_density_only_size
+    module: Solution
+    status: proved
+    note: For arbitrary K and θ, this algebraic statement assumes DensityHypothesis. The new basic
+      sampler statement supplies an instance of that hypothesis under ProgressionEstimate.
+  - source: The exceptional-character estimate in the admissible-prime proof
+    lean: PalomarRit.admissible_character_sum_norm_le
+    module: Solution
+    status: proved
+    note: Wrapper of RitPrimeDensity.admissible_character_sum_norm_le. The sum of a Dirichlet character
+      over the admissible classes has norm at most one third of their cardinality whenever a prime
+      at least five divides its conductor.
+  - source: Admissible primes at a uniform power cutoff
+    lean: PalomarRit.admissiblePrimeDensity_from_progressions
+    module: Solution
+    status: proved
+    note: Wrapper of RitPrimeDensity.admissiblePrimeDensity_from_progressions. Given the explicit
+      progression estimate, a single exponent works for all allowed moduli and cutoffs, both for
+      log-weight and for prime count.
+  - source: The explicit RIT-Sample density
+    lean: PalomarRit.basicSampler_density_from_progressions
+    module: Solution
+    status: proved
+    note: Wrapper of RitPrimeDensity.basicSampler_density_from_progressions. At the sampling parameters
+      for the radical degree 2^t D₀ and size s, the progression estimate supplies the density premise
+      of the algebraic theorem. Here s plays the role of σ and t plays the role of s in that theorem.
+  - source: Numerical amplification bound given a detection count and a single-trial bound
+    lean: PalomarRit.basicSampler_error_of_detection_count
+    module: Solution
+    status: proved
+    note: Wrapper of RitPrimeDensity.basicSampler_error_of_detection_count. Numerical amplification
+      bound. The count of detecting indices and the lower bound on a single-trial probability ρ
+      are explicit hypotheses. Interpreting the power as failure after repeated trials requires
+      independent trials.
+acknowledgements: Lean, Mathlib, and the mathematical literature cited in the source preprint.

@@ -1,0 +1,6 @@
+# Output of `MATHLIB_DIR=<Mathlib checkout at a6b5aff9c06c92731993815d424d92521d08d94c> ./scripts/check.sh`
+# (29 November 2026, Lean v4.37.0-rc1; fresh temporary build directory)
+statements: 3 theorem statements identical in Challenge.lean and Solution.lean
+build: 16 proof modules, Challenge, Solution
+OK: sources, statements, build, 127 axiom reports, kernel replay of 17 modules
+check.sh exit=0

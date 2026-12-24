@@ -1,0 +1,98 @@
+version: v0.4
+project:
+  name: "Exact reduction of quadratic paths to forced-entry costs under paired uncertainty"
+  description: >-
+    Given nonnegative arc costs and pair penalties on a finite directed
+    acyclic graph with an s to t path, construct a complete assignment
+    instance with |V| + |A| + 4 |J| rows. Each parameter enters two entries
+    with coefficient one, exactly one on the diagonal. The affected entries
+    have distinct rows and columns. For every parameter vector in the box,
+    costs are nonnegative and dual prices certify the identity as an optimum.
+    The optimum is unique even among doubly stochastic matrices. Forcing the
+    return entry (t,s) costs its fixed positive price plus the minimum linear
+    path cost for that scenario. Minimizing also over scenarios gives the
+    price plus the original quadratic path minimum. Both minima are attained.
+  authors: ["Filip Majchrzak"]
+  responsible_maintainers: ["Filip Majchrzak"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.OC, cs.DM]
+  msc2020: [90C27, 90C35, 05C38, 03B35]
+sources:
+  - title: "Forced-Entry Costs at a Fixed Optimal Assignment under Paired Interval Uncertainty: a Lean-Verified Exact Reduction and Its Consequences for Linear Programs"
+    authors: ["Filip Majchrzak"]
+    type: paper
+    id: "10.5281/zenodo.25062010"
+    location: "https://doi.org/10.5281/zenodo.25062010"
+    relationship: formalizes
+    note: >-
+      Theorem 2, the exact adapter, in version 1.3.0. The assignment
+      construction and the identities for its two forced minima are the
+      scope of this submission. The source also discusses prior results on
+      assignment sensitivity under independent interval costs.
+    author_endorsement: participated
+related_formalizations:
+  - id: "https://github.com/kosza123/flow-certificate-thresholds/tree/62e3bf8e1d246ce3df570215317808881a2dc3ca/forced-entry-costs/lean"
+    relationship: builds-on
+    note: >-
+      Port of the author's public original Lean 4.19.0 proof of
+      DagCycleAssignment.Adapter.exact_adapter and its dependencies.
+      The Zenodo version history reports unchanged Lean files in v1.3.0.
+      The present project uses the public module system, updates the
+      Mathlib dependencies and supplies a self-contained comparison statement
+      with existential assignment data.
+status:
+  scope: >-
+    Theorem 2 for finite types with a strict topological rank and at least
+    one path. The complexity and approximation corollaries and the results
+    on linear programming formulations lie outside the checked theorem.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "PalomarForced.exact_reduction"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI models", "Anthropic Claude", "OpenAI Codex"]
+      framework: "SAPIO MORPHEUS"
+      tool_setup: >-
+        As documented in the source preprint, OpenAI-based agents developed
+        the construction, mathematical proofs and initial Lean modules.
+        Claude-based agents completed the original formalization and
+        contributed to the reviews and paper. OpenAI Codex prepared the
+        Lean 4.35.0 port and the Palomar statement, proof wrapper and metadata.
+  notes: >-
+    Filip Majchrzak selected the problem, directed the work and made the
+    publication decisions. Proof counts refer to Solution and its dependencies.
+    Challenge has one deliberate statement-only placeholder.
+fidelity:
+  divergences: >-
+    The comparison statement quantifies over assignment data. The proof
+    supplies the explicit construction and chooses the completion cost at
+    the permitted lower endpoint. The diagonal entries equal the dual row
+    prices, so the affine cost formula also gives their affine dependence.
+    The rank encodes acyclicity. Interaction endpoints may coincide, and
+    zero-length uncertainty intervals are included through a formal cost
+    formula defined for all real parameter vectors.
+review:
+  status: self-assessed
+  notes: >-
+    The earlier verification reports apply to the source version. This
+    module port requires separate checking. No external human peer review
+    or determination of priority is claimed.
+alignment:
+  namespace: PalomarForced
+  statements:
+    - source: "Theorem 2 (exact adapter)"
+      lean: PalomarForced.exact_reduction
+      module: Solution
+      status: proved
+      note: >-
+        Combines exact_adapter and cost_return with explicit witnesses.
+        The assignment optimum is compared with all fractional assignments.
+        The two IsLeast statements in each pair have the same witness.

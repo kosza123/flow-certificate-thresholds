@@ -1,0 +1,72 @@
+version: v0.4
+project:
+  name: "A distinct covering of the integers with 77 moduli, minimum 8 and lcm 20160"
+  description: >-
+    There is a list of 77 pairs of natural numbers (modulus, residue)
+    giving a covering of all integers by congruence classes with pairwise
+    distinct moduli. Each residue is smaller than its modulus. The smallest
+    modulus is 8 and the least common multiple is 20160. The proof checks
+    a concrete table by kernel reduction on finite blocks and lifts the
+    covering to all integers, including negative integers, by divisibility.
+    This supplies a formal upper bound for the least possible common period
+    at minimum modulus eight. It makes no claim of optimality.
+  authors: ["Filip Majchrzak"]
+  responsible_maintainers: ["Filip Majchrzak"]
+  license: CC-BY-4.0
+classification:
+  arxiv: [math.NT, math.CO]
+  msc2020: [11B25, 11A07, 03B35]
+sources:
+  - title: "No distinct covering system with minimum modulus 8 has lcm 10080: L_min(8) is 15120 or 20160 (computer-assisted proof with checkable certificates)"
+    type: paper
+    authors: ["Filip Majchrzak"]
+    location: "https://doi.org/10.5281/zenodo.25570401"
+    id: "10.5281/zenodo.25570401"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Only the positive construction in the cover20160 supplement of v1.1.0.
+      The exclusion of 10080 and other smaller periods is outside the comparison.
+related_formalizations:
+  - id: "https://doi.org/10.5281/zenodo.25570401"
+    relationship: builds-on
+    note: >-
+      Port of the author's public Lean 4.34.1 Cover20160.auditedCover proof.
+      The comparison hides the explicit list behind an existential quantifier.
+      The construction is preserved in Cover20160.lean.
+status:
+  scope: >-
+    Existence of a distinct cover with these parameters, including every integer.
+    The least common multiple is characterized by all of its multiples. No
+    minimality across different systems is asserted.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound"]
+  main_results:
+    - declaration: PalomarCover.exists_cover
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI Codex", "Anthropic Claude"]
+      framework: "SAPIO MORPHEUS"
+      tool_setup: >-
+        AI-assisted work directed by Filip Majchrzak. The original paper
+        describes the AI search and verification. Codex prepared the module
+        port and the existential statement from the Lean supplement.
+        The finite checks in the proof use decide +kernel.
+  notes: >-
+    The only deliberate hole is in the Challenge template. All proof counts
+    concern the Solution and its dependencies.
+fidelity:
+  divergences: >-
+    The theorem encapsulates the numerical table in a witness. The paper
+    credits J. Zhang for an earlier cover of period 20160 (arXiv:2611.01282).
+    This comparison concerns one specific formal construction, with no claim
+    to priority for the period or minimality of 77.
+review:
+  status: self-assessed
+  notes: "The original supplement records an AI-assisted Lean check. No external human review is claimed."

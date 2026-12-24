@@ -30,7 +30,7 @@ end DagCycleAssignment.Subdivision
 
 namespace DagCycleAssignment.Adapter
 
-variable {A J : Type*} [DecidableEq A]
+variable {V A J : Type*} [DecidableEq A]
 
 /-- Indicator for membership in the path. -/
 def ind (l : List A) (a : A) : ℝ := if a ∈ l then 1 else 0

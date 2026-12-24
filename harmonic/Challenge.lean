@@ -66,6 +66,11 @@ inductive TV (I : Type) : Type where
   | inn : I → TV I
 /-- A single wire `pq`. -/
 def wireE (I : Type) : List (TV I × TV I) := [(.p, .q)]
+/-- The colouring of a wire with drop `J`. -/
+def wireColour {I : Type} (J : K) : TV I → K
+  | .p => J
+  | .q => 0
+  | .inn _ => 0
 
 /-! ### Series composition `e A N` (Lemma 9.31) -/
 /-- Inner vertices of `e A N`: the ports `x`, `y` of `A`, the inner vertices of `A`, and the inner
@@ -77,7 +82,6 @@ inductive CInner (IA IN : Type) : Type where
   | inN : IN → CInner IA IN
 
 section cons
-
 variable {IA IN : Type}
 /-- `A` sits between `x` and `y`. -/
 def embA : TV IA → TV (CInner IA IN)
@@ -110,7 +114,6 @@ inductive PInner (I1 I2 I3 I4 I5 : Type) : Type where
   | i5 : I5 → PInner I1 I2 I3 I4 I5
 
 section piece
-
 variable {I1 I2 I3 I4 I5 : Type}
 /-- `N_xa` sits between `x = p` and `a`. -/
 def emb1 : TV I1 → TV (PInner I1 I2 I3 I4 I5)
@@ -163,7 +166,6 @@ inductive K4V (I12 I13 I14 I34 I32 I42 : Type) : Type where
   | i42 : I42 → K4V I12 I13 I14 I34 I32 I42
 
 section k4
-
 variable {I12 I13 I14 I34 I32 I42 : Type}
 /-- `N_12` from `u_1` to `u_2`. -/
 def g12 : TV I12 → K4V I12 I13 I14 I34 I32 I42

@@ -23,6 +23,6 @@ The [metadata](harmonic/formalization.yaml) and [NOTICE](NOTICE) identify the so
 
 ## Reproduction
 
-In the `harmonic` directory with Lean 4.37.0-rc1, run `lake exe cache get` and `lake build Challenge Solution`. The two modules are compiled separately. Only the statement template in Challenge contains a deliberate hole. The Solution invokes the proof in `Wheatstone.Net.RootK4.phc_cubic` over the rationals. For Palomar, use `comparator.json` with the full verification workflow. The permitted axioms are propositional extensionality, classical choice and quotient soundness.
+In the `harmonic` directory with Lean 4.37.0-rc1, run `lake exe cache get` and `lake build Challenge Solution`. The two modules are compiled separately. Only the statement template in Challenge contains a deliberate hole. The Challenge includes the wire colouring definition so Lean generates the same pattern matcher on both sides of the comparison. The Solution invokes the proof in `Wheatstone.Net.RootK4.phc_cubic` over the rationals. For Palomar, use `comparator.json` with the full verification workflow. The permitted axioms are propositional extensionality, classical choice and quotient soundness.
 
 [Creative Commons Attribution 4.0 International](LICENSE)

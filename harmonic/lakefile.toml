@@ -1,0 +1,16 @@
+name = "Wheatstone"
+defaultTargets = ["Solution", "Challenge"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "a6b5aff9c06c92731993815d424d92521d08d94c"
+
+[[lean_lib]]
+name = "Wheatstone"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

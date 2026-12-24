@@ -1,0 +1,87 @@
+version: v0.4
+project:
+  name: "Proper harmonic circle colourings of cubic graphs assembled from Wheatstone networks"
+  description: >-
+    Replace the six edges of a labelled complete graph on four vertices by finite
+    chains of two-terminal networks. A chain is a wire or a wire followed by a
+    piece and then another chain. A piece has the shape of a complete graph on
+    four vertices with the edge between its two terminals deleted. Its five edges
+    can themselves be replaced by chains. In the fixed ordering, the chain
+    between vertices one and two contains at least one piece. For every such
+    construction the resulting graph is simple and cubic. Its vertices admit
+    rational labels, read modulo one, that differ across each edge and whose
+    graph Laplacian is integral at every vertex.
+  authors: ["Filip Majchrzak"]
+  responsible_maintainers: ["Filip Majchrzak"]
+  license: CC-BY-4.0
+classification:
+  arxiv: [math.CO]
+  msc2020: [05C15, 05C21, 05C50, 03B35]
+sources:
+  - title: "Harmonic circle colourings of graphs and the even-clique conjecture"
+    authors: ["Filip Majchrzak"]
+    type: paper
+    id: "10.5281/zenodo.25027772"
+    location: "https://doi.org/10.5281/zenodo.25027772"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Theorem 9.37 in the explicit normal form specified in Remark 9.41.
+      The Zenodo record for version 1.14 includes the checks archive for
+      version 1.10 with the Lean project described in version 1.9.
+related_formalizations:
+  - id: "https://doi.org/10.5281/zenodo.25027772"
+    relationship: builds-on
+    note: >-
+      The proof modules in Wheatstone are taken from the lean directory of
+      harmonic-circle-colourings-v1.10-checks.zip. This project provides a
+      Mathlib-only Challenge and specialises Wheatstone.Net.RootK4.phc_cubic
+      to rational labels. The original source includes this instance as an
+      example in its axiom checks.
+status:
+  scope: >-
+    The statement concerns the explicit recursively constructed graphs in a
+    fixed normal form. It proves simplicity and degree three throughout,
+    together with existence of a proper harmonic colouring by rational
+    representatives modulo one. The input is a construction with no
+    additional colouring, flow or resistance hypothesis.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "PalomarHarmonic.phc_cubic_rat"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI Codex"]
+      framework: "SAPIO MORPHEUS"
+      tool_setup: >-
+        AI agents in SAPIO MORPHEUS developed the original arguments and Lean
+        proof under Filip Majchrzak's direction. The paper does not identify
+        the model of its Lean formaliser. OpenAI Codex prepared the Palomar
+        modules, metadata and reproducible dependency pins.
+  notes: >-
+    Filip Majchrzak directs the project and authorised the submission.
+    The sole intentional hole is in the Challenge theorem. Counts refer to
+    the Solution proof and its dependencies.
+fidelity:
+  divergences: >-
+    RootK4 requires a nontrivial chain on edge 12 and fixes the order of the
+    remaining chains as 13, 14, 34, 32, 42. The transfer to arbitrary labellings
+    by symmetry and chain reversal, and the inclusion of rational residues in
+    the real circle, are outside the comparison. The proof uses recursively
+    defined resistance parameters without needing their identification with
+    electrical effective resistance. The earlier classification reductions,
+    Theorem 9.38 as a whole, the subcubic extensions and the general even-clique
+    conjecture are outside the claim.
+review:
+  status: self-assessed
+  notes: >-
+    The source record includes AI-assisted internal checks and Lean build logs
+    for the original proof. The Palomar wrapper and Challenge are separate
+    from that earlier build. No independent human review is claimed.
+acknowledgements: "The Lean and Mathlib communities."

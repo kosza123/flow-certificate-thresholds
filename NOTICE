@@ -1,0 +1,17 @@
+Filip Majchrzak, 2026
+Harmonic circle colourings of graphs and the even-clique conjecture
+https://doi.org/10.5281/zenodo.25027772
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+The project uses the lean directory of harmonic-circle-colourings-v1.10-checks.zip
+(SHA-256 d4cc165e43cc7faa47f0c707ec09640d354b7019ae45ed95d0c4daac5e908d8e)
+in the Zenodo release v1.14. The ten proof modules in harmonic/Wheatstone
+are unmodified. The import aggregator is shortened and the diagnostic file
+Axioms.lean is omitted. The Lake project now uses a pinned public Mathlib
+dependency in place of a local path. Challenge.lean extracts the graph
+definitions. Solution.lean names the rational instance of the source theorem.
+Palomar metadata and reproduction instructions accompany these adaptations.
+
+The original AI contributions are documented in the source paper and build
+notes. OpenAI Codex prepared the Palomar adaptation at the author's request.

@@ -1,0 +1,120 @@
+version: v0.4
+project:
+  name: "Two-port substitution, exact branch currents and a conditional growth inequality"
+  description: >-
+    Replacing a marked resistor by a second finite network composes their
+    fractional-linear responses by matrix multiplication. We derive the
+    response from open-circuit potentials, then compute the current in a chain
+    of k copies of a unit-resistance gadget with m + 1 edges. Under unit feed,
+    its magnitude is the reciprocal of the second coordinate of M^k (1,1)
+    for a normalized transfer matrix M. The chain has mk + 1 edges. For
+    entrywise positive M of determinant one we prove a lower bound on the
+    root limit of any exponentially bounded supermultiplicative sequence at
+    least one that dominates the inverse currents at these sizes. We exhibit
+    a seven-vertex network with larger eigenvalue 97 + 56√3. Application to
+    planar extrema requires a separate embedding and domination argument.
+  authors: ["Filip Majchrzak"]
+  responsible_maintainers: ["Filip Majchrzak"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO, math.SP]
+  msc2020: [05C50, 05C21, 15A18]
+sources:
+  - title: "Two-Port Substitution and the Growth of the Smallest Current in Planar Networks"
+    authors: ["Filip Majchrzak"]
+    type: paper
+    id: "10.5281/zenodo.24497700"
+    location: "https://doi.org/10.5281/zenodo.24497700"
+    relationship: formalizes
+    note: >-
+      The electrical content of the Möbius, substitution and iteration lemmas,
+      the spectral part of the free-edge inequality with explicit premises,
+      and the H7 example in version 1.1. The planar realization, enumeration,
+      transposition and numerical bound from the larger gadget are excluded.
+    author_endorsement: participated
+  - title: "Machine-Checked Flow-Certificate Thresholds for Planar Graphs Using Rotation-System Certificates"
+    authors: ["Filip Majchrzak"]
+    type: paper
+    id: "10.5281/zenodo.25027726"
+    location: "https://doi.org/10.5281/zenodo.25027726"
+    relationship: background
+    note: "The abstract Fekete argument in the appendix is used in proving the limit assertion."
+    author_endorsement: participated
+related_formalizations:
+  - id: "https://github.com/kosza123/flow-certificate-thresholds/tree/62e3bf8e1d246ce3df570215317808881a2dc3ca/twoport/TwoPort"
+    relationship: builds-on
+    note: >-
+      Same mathematical proofs as in the author's original Lean package.
+      The port uses public modules. The H7 witness groups properties
+      from the earlier proof into one existential statement.
+  - id: "https://github.com/kosza123/flow-certificate-thresholds/tree/62e3bf8e1d246ce3df570215317808881a2dc3ca/PlanarCore/Fekete.lean"
+    relationship: builds-on
+    note: >-
+      The author's PlanarCore.Fekete from the first paper is included locally
+      to prove existence of the root limit and the least upper bound property.
+status:
+  scope: >-
+    Fractions are derived under the stated open-circuit and positivity
+    assumptions. Composition uses a response law and distinct inner ports.
+    The iteration theorem includes solvability and every solution's marked
+    current. The growth estimate assumes a positive determinant-one matrix,
+    at least two edges, and a supermultiplicative majorant at least one with
+    an exponential upper bound and the stated domination of inverse currents.
+    The explicit H7 example supplies a transfer matrix. No planarity,
+    tiling characterization or 23-edge numerical result is registered here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "PalomarPorts.mobius"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "PalomarPorts.composition"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "PalomarPorts.iteration"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "PalomarPorts.growth"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "PalomarPorts.example_h7"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["Anthropic Claude", "OpenAI Codex", "OpenAI model (H7 discovery)"]
+      framework: "SAPIO MORPHEUS"
+      tool_setup: >-
+        An OpenAI agent found H7 and its recursion. Claude agents wrote the
+        original proofs, Lean sources and manuscript under human direction.
+        OpenAI Codex prepared this module port and its comparison interface.
+  notes: >-
+    Filip Majchrzak selected the problem, directed the work and made publication
+    decisions. Proof counts refer to the Solution and its dependencies. Challenge
+    contains five deliberate placeholders for the compared statements.
+fidelity:
+  divergences: >-
+    The paper interprets matrix entries as tree counts and uses a planar
+    embedding argument to establish domination. Here the response uses signed
+    transfer Q, the iteration takes absolute currents and the domination is
+    an explicit premise. Positivity excludes certain degenerate gadgets from
+    the growth claim. The conditional result is about arbitrary majorants
+    satisfying those hypotheses.
+review:
+  status: self-assessed
+  notes: >-
+    Version 1.1 documents AI-assisted checks and a clean rebuild of the
+    original development. This module port requires separate checks.
+    Priority is unknown and no external human review is claimed.

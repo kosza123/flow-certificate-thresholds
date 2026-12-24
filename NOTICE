@@ -1,0 +1,24 @@
+Degree and simplicity of multigraphs with the most spanning trees at a fixed edge count
+Filip Majchrzak, 2026. Apache License 2.0.
+
+Sources are from structural-paper-v2.0.1.zip in the v2.0.3 release of
+Graphs with the Most Spanning Trees for a Given Number of Edges
+https://doi.org/10.5281/zenodo.25027732
+
+Original directories under structural-paper-v2.0.1/lean/experiments
+* lean_kenyon_20261124 supplies Kenyon and TreeEntropy.
+* lean_delta5_20261125 supplies Delta5, its root module and the dependency pins.
+* lean_kenyon_structure_20261126 supplies KStruct.
+
+The earlier multigraph framework originates in https://doi.org/10.5281/zenodo.24523144.
+The Palomar comparison follows the earlier statement conventions in
+https://github.com/kosza123/flow-certificate-thresholds/tree/2aa818f5d8a444cc3326c82d1ca58c96c3e6f834
+
+This submission contains the transitive source dependencies of KStruct.Simple.
+The port places these files under one Lake project, adds module headers,
+public imports and exposed public sections, and removes diagnostic #print
+commands. The adapters, statement module, package configuration, documentation
+and Palomar metadata were prepared for this submission. The source proofs
+were produced with Anthropic Claude using mathematical work involving
+OpenAI GPT, and the module port was made by OpenAI Codex. Filip Majchrzak
+directed and authorised this work.

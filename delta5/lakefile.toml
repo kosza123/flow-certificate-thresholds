@@ -1,0 +1,28 @@
+name = "Delta5"
+defaultTargets = ["Solution", "Challenge"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "53dad9ed98be8416b6ca1111e55a03de4303231f"
+
+[[lean_lib]]
+name = "Kenyon"
+globs = ["Kenyon.+"]
+
+[[lean_lib]]
+name = "TreeEntropy"
+globs = ["TreeEntropy.+"]
+
+[[lean_lib]]
+name = "Delta5"
+
+[[lean_lib]]
+name = "KStruct"
+globs = ["KStruct.+"]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

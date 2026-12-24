@@ -1,0 +1,118 @@
+version: v0.4
+project:
+  name: "Degree and simplicity of multigraphs with the most spanning trees at a fixed edge count"
+  description: >-
+    Among all finite loopless undirected multigraphs with m edges, let T(m) be the
+    largest number of spanning trees. The number of vertices can vary. Every graph
+    attaining T(m) has maximum degree at most five, counting parallel edges separately.
+    A simple graph attains T(m) if and only if m is neither two nor four. These results
+    hold for every nonnegative integer m. The second assertion allows nonsimple
+    maximisers to coexist with simple ones. The formal proof uses the matrix-tree
+    theorem, local changes to the endpoints of edges, vertex splitting and a
+    reduction in the number of parallel pairs. Both statements concern the maximum
+    over unrestricted loopless multigraphs. A comparison restricted to planar graphs
+    is outside their scope.
+  authors: ["Filip Majchrzak"]
+  responsible_maintainers: ["Filip Majchrzak"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: [05C05, 05C35, 05C50, 03B35]
+sources:
+  - title: "Graphs with the Most Spanning Trees for a Given Number of Edges: Structural Results with a Lean 4 Formalisation"
+    type: paper
+    authors: ["Filip Majchrzak"]
+    id: "10.5281/zenodo.25027732"
+    location: "https://doi.org/10.5281/zenodo.25027732"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      The theorems with LaTeX labels thm:delta5 and thm:simple in the structural
+      paper, v2.0.3. The included formalization archive is structural-paper-v2.0.1.zip.
+      This submission ports the proofs in that archive to Lean modules.
+  - title: "Tiling a rectangle with the fewest squares"
+    authors: ["Richard Kenyon"]
+    type: paper
+    location: "https://arxiv.org/abs/math/9411215"
+    relationship: background
+    note: "The question of maximising the number of spanning trees with a given edge count motivates this study."
+  - title: "Maximum number of spanning trees of a multigraph with m edges: exact values for m ≤ 22"
+    authors: ["Carles Marín"]
+    type: paper
+    id: "10.5281/zenodo.24561280"
+    location: "https://doi.org/10.5281/zenodo.24561280"
+    relationship: adapts
+    note: >-
+      Lemmas 6 and 10 give the standard bridge, cut vertex and edge multiplicity
+      restrictions. These are formalised afresh in the structural development.
+      The published computational data are not an input.
+  - title: "Spanning Trees per Edge: A Sharp Bound and a Question of Kenyon"
+    authors: ["Filip Majchrzak"]
+    type: paper
+    id: "10.5281/zenodo.24523144"
+    location: "https://doi.org/10.5281/zenodo.24523144"
+    relationship: adapts
+    note: "The earlier development supplies the multigraph framework and the formal matrix-tree theorem."
+related_formalizations:
+  - id: "https://doi.org/10.5281/zenodo.25027732"
+    relationship: builds-on
+    note: >-
+      This is a module-system port of the corresponding formalization from the same
+      paper. The proof files needed for the two claims are included here. The old
+      experiment directories are combined into one pinned Lake project.
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-11-28-000110&version=1"
+    relationship: builds-on
+    note: >-
+      Shared Kenyon and TreeEntropy background via the structural package, with
+      labelled-edge definitions restated for the Challenge. The registered result
+      gives a sharp exponential upper bound over all multigraphs. The present
+      statements describe maximisers at each fixed edge count.
+status:
+  scope: >-
+    The two formal results are the degree bound for all maximisers and the
+    simple-graph attainment criterion. The Challenge explicitly defines
+    connectivity, tree count, maximisation and edge multiplicity. There is no
+    assumption of connectedness, a fixed vertex count or planarity. The other
+    parts of the paper, including its computational tables, are outside this comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "PalomarDelta5.degree_le_five_of_maxTrees"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "PalomarDelta5.simple_Tmax_iff"
+      file: "Solution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["Anthropic Claude", "OpenAI GPT", "OpenAI Codex"]
+      framework: "SAPIO MORPHEUS"
+      tool_setup: >-
+        GPT sessions contributed to the mathematical arguments. Claude sessions
+        produced the source formalization and separate replays. OpenAI Codex
+        prepared this Lean module port, the independent statement module,
+        adapters and submission metadata.
+  notes: >-
+    Filip Majchrzak set the goals, directed the work and authorised this submission.
+    Only the two template theorems in Challenge.lean have intentional holes.
+    The proof counts refer to the Solution and its dependencies.
+fidelity:
+  divergences: >-
+    The degree proof uses averaging over triples for every degree at least six,
+    as recorded in the source remark. Decidable equality on finite labels is
+    an implementation convenience. The simplicity statement is existential
+    and includes m = 0. No claim is made for simple maximisers at a fixed
+    number of vertices or for maximisers over planar graphs alone.
+review:
+  status: self-assessed
+  notes: >-
+    The source package reports separate AI-assisted rebuilds and axiom checks.
+    They concern the earlier Lean project. Human expert refereeing and priority
+    for the mathematical results are unconfirmed.
+acknowledgements: "Richard Kenyon, Carles Marín, and the Lean and Mathlib communities."

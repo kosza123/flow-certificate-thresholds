@@ -1,0 +1,26 @@
+A finite correction for Sidon sets
+Filip Majchrzak, 2026. Research and preparation assisted by AI.
+
+Portions of the Lean proof in lean/SidonAllN5a are derived from
+Aleksei Voskresenskii, Copyright (c) 2026 Aleksei Voskresenskii,
+licensed under the Apache License, Version 2.0 (included in LICENSE).
+Source https://github.com/patators-commits/erdos-30-sidon-5a-all-n
+Commit ed78ad7005ea20604655b1de0acbea874f965ca6
+DOI https://doi.org/10.5281/zenodo.25464862
+
+Adaptation map
+* Defs and ElementarySidon carry the upstream definitions and elementary results.
+* PolynomialCertificates retains the cubic-kernel autocorrelation argument.
+* RenewalCore and Renewal are derived from Renewal.lean. They adapt imports
+  and theorem names for Lean 4.34.1. The interpolation uses 13 points and
+  the resulting dyadic remainder has coefficient 27/5000.
+* ScalarCore and SidonMain are derived from SidonMain.lean. The analytic
+  facts are supplied by concrete Lean proofs. The scalar estimate is
+  exposed before the older last relaxation, with the strengthened remainder.
+
+The separate WT work uses the construction and data conventions of
+Daniel Carter, Kevin O'Bryant and Terence Tao, arXiv:2610.36207v2.
+The upstream verifier itself is not redistributed. The two sets of
+rational inputs here are the results of additional optimization.
+The original search software is not part of this verification package.
+No author cited above is represented as a collaborator or endorser.

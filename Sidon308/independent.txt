@@ -1,0 +1,8 @@
+All k >= 8193 give Omega/k < 0.27787779 and lower sum/k > 0.28489195
+Pair-count cases 7
+Energy cases 8185
+Taylor cases 312
+Geometric cases 7873
+0.010724821568410 < minimum margin < 0.010724821568411
+Minimum at k = 135 B = 15421
+PASS

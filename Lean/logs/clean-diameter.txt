@@ -1,0 +1,9 @@
+checking Residual.lean
+checking Decay5.lean
+checking Diameter.lean
+'Sidon.shorter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sidon.diameter_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Example.lean
+'Sidon.numerical_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sidon.numerical_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS diameter and example

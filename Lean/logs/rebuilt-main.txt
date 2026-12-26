@@ -1,0 +1,33 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+checking Energy.lean
+checking Short.lean
+checking ShortTable.lean
+checking Small.lean
+'Sidon.Small.diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Translate.lean
+checking Limit.lean
+checking SidonAllN5a/Defs.lean
+checking SidonAllN5a/ElementarySidon.lean
+checking SidonAllN5a/ScalarCore.lean
+checking SidonAllN5a/PolynomialCertificates.lean
+checking SidonAllN5a/RenewalCore.lean
+checking SidonAllN5a/Renewal.lean
+checking SidonAllN5a/SidonMain.lean
+checking AlgebraLarge.lean
+checking Decay.lean
+checking AllCore.lean
+checking Endgame.lean
+checking AllN.lean
+'Sidon.sharp_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sidon.all_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sidon.strict_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sidon.corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Residual.lean
+checking Decay5.lean
+checking Diameter.lean
+'Sidon.shorter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sidon.diameter_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Example.lean
+'Sidon.numerical_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sidon.numerical_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS main

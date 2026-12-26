@@ -1,0 +1,28 @@
+checking Basic.lean
+checking RealData.lean
+checking Parameters.lean
+checking Stretch.lean
+checking ScaledData.lean
+checking Continuous.lean
+checking Inverse.lean
+checking Bounds.lean
+checking EnergyGamma.lean
+checking LimitGamma.lean
+checking Gamma.lean
+reusing kernel-checked M256.olean after comparing both source files
+reusing kernel-checked FinalCert.olean after comparing both source files
+checking ClassicalWT.lean
+'ClassicalWT.finite_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalWT.finite_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalWT.continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking Applied.lean
+checking WTAudit.lean
+'Sidon.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sidon.gamma_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sidon.int_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sidon.interval_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sidon.medium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalWT.finite_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalWT.finite_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClassicalWT.continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS wt

@@ -1,0 +1,27 @@
+k=3       old min N             3  new min N             3  change 0
+k=10      old min N            50  new min N            52  change 2
+k=20      old min N           250  new min N           253  change 3
+k=30      old min N           618  new min N           622  change 4
+k=50      old min N          1880  new min N          1884  change 4
+k=100     old min N          8206  new min N          8212  change 6
+k=200     old min N         34848  new min N         34857  change 9
+k=500     old min N        229368  new min N        229383  change 15
+k=1000    old min N        941267  new min N        941290  change 23
+k=10000   old min N      98123292  new min N      98123365  change 73
+k=1000000 old min N  998115271016  new min N  998115271748  change 732
+1 <= N <= 100       integer improvements 19
+1 <= N <= 1000      integer improvements 94
+1 <= N <= 10000     integer improvements 496
+1 <= N <= 100000    integer improvements 2764
+1 <= N <= 1000000   integer improvements 15469
+1 <= N <= 10000000  integer improvements 86952
+With diameter remainder min(1,96/(k-1)):
+30 618 622 622
+100 8206 8212 8212
+200 34848 34857 34858
+500 229368 229383 229384
+1000 941267 941290 941291
+10000 98123292 98123365 98123366
+1000000 998115271016 998115271748 998115271749
+1 <= N <= 1000000   integer improvements 16181
+1 <= N <= 10000000  integer improvements 89742

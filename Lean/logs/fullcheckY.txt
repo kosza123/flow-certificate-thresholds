@@ -1,0 +1,11 @@
+checked condition (i): t(x) == 1 for x in (0, sigma - upsilon)
+checked condition (ii): integral w == 1
+checked strong form of condition (v): w >= 0
+checked other condition for strong triples: t >= 0
+checked condition (vi): E[w * t(x)] >= 1 for x in (0, sigma)
+checked sum p == 1
+checked p >= 0
+alpha: 0.40798655608540574
+beta: 2.18269319255822
+2*sqrt(alpha*beta): 1.887336195406518
+k_0: 43.903563754809014

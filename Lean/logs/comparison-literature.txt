@@ -1,0 +1,7 @@
+Theorem 1 strictly tighter after rounding than Moenius size [1, 15, 22, 30, 40, 64]
+k, Vos formula, Theorem 1, Theorem 2, Moenius size, Moenius diameter
+30 618 622 622 623 -
+100 8206 8212 8212 8225 -
+1000 941267 941290 941291 941480 941513
+10000 98123292 98123365 98123366 98125483 98125588
+Size comparison for 15 <= k < 483 passed

@@ -1,0 +1,6 @@
+Renewal estimates passed on 3 x 1024 cells.
+Large range passed. Floors in millionths for Gamma, Lambda1, Lambda2 and Omega
+after division by k, using the rational comparison bounds, are 157210 78173 49507 277877
+Finite range 1..8192 passed. Pair count cases [1, 2, 3, 4, 5, 6, 7].
+Energy cases 8185. Taylor evaluations of P for 312 cases.
+Minimum margin at k=135, B=15421. Floor of 10^6 times margin = 10725.

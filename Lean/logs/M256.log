@@ -1,0 +1,9 @@
+'M256.ar' depends on axioms: [propext]
+'M256.br' depends on axioms: [propext]
+'M256.margin' depends on axioms: [propext]
+'M256.center' depends on axioms: [propext]
+'M256.margin_attained' depends on axioms: [propext]
+'M256.valid' depends on axioms: [propext]
+'M256.coeff_bound' depends on axioms: [propext]
+'M256.ratio_bound' depends on axioms: [propext]
+'M256.cutoff_bound' does not depend on any axioms

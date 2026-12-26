@@ -1,0 +1,262 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,microtype,fancyhdr}
+\definecolor{navy}{HTML}{15334A}\definecolor{teal}{HTML}{006964}
+\definecolor{soft}{HTML}{ECF6F4}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdfauthor={Filip Majchrzak},pdftitle={A finite correction for Sidon sets}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}SAPIO MORPHEUS\quad / \quad MATHEMATICS}
+\fancyhead[R]{\small\sffamily\color{navy}Sidon sets\quad / \quad 26 December 2026}
+\fancyfoot[L]{\small\sffamily\color{navy}Filip Majchrzak\quad / \quad Lean 4 verification}
+\fancyfoot[R]{\small\sffamily\thepage}
+\newcommand{\sect}[1]{\par\medskip{\large\sffamily\bfseries\color{teal}#1}\par}
+\newcommand{\subt}[1]{\par\smallskip{\sffamily\bfseries\color{navy}#1}\par}
+\newcommand{\E}{\mathbb E}
+\newcommand{\A}{\mathcal A}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\boxeq}[1]{\par\smallskip\noindent\colorbox{soft}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\centering\color{navy}\rule{0pt}{19pt}\(\displaystyle #1\)\rule[-11pt]{0pt}{11pt}}}\par\smallskip}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
+\begin{document}
+{\fontsize{23}{26}\selectfont\sffamily\bfseries\color{navy}A finite correction for Sidon sets\par}
+{\large\sffamily Bounds for every interval length and a refined diameter estimate\par}
+{\sffamily Filip Majchrzak\quad\href{https://orcid.org/0009-0007-3475-8900}{\small ORCID 0009-0007-3475-8900}\par}
+\smallskip
+A finite set of integers is \emph{Sidon} if all its positive differences occur at most once.
+Write $h(N)$ for the largest size of a Sidon subset of $\{1,\ldots,N\}$ and set
+$a=2\sqrt{2}/3$. We formalize a finite refinement of the [Vos26] formula in Tao's problem 5a [1] in Lean 4 using the renewal argument of Voskresenskii [2], interpolation and short differences. Moenius [5] gives stronger large-size bounds. Section 7 compares the formulas.
+
+\sect{1\quad Main results}
+\textbf{Theorem 1.} For every integer $N\ge1$ and every nonempty Sidon subset of $\{1,\ldots,N\}$ of size $k$,
+\boxeq{k\le\sqrt N+a\sqrt{k-1},\qquad h(N)\le \sqrt N+\frac49 +a\sqrt{\sqrt N-\frac79}.}
+The right side improves on $V(N)=\sqrt N+aN^{1/4}+4/9$ by
+\[
+ V(N)-\left(\sqrt N+\frac49+a\sqrt{\sqrt N-\frac79}\right)
+ =\frac{7a/9}{N^{1/4}+\sqrt{\sqrt N-7/9}}
+ \ \ge\ \frac{7\sqrt2}{27N^{1/4}} .
+\]
+The upper bound on the asymptotic constant $C_{5a}$ stays $2\sqrt2/3$.
+
+\textbf{Theorem 2.} Every Sidon set of $k\ge2$ integers has diameter $\Delta=\max\A-\min\A$ satisfying
+\boxeq{\Delta \ \ge\ \left(k-a\sqrt{k-1}\right)^2-\min\!\left(1,\frac{96}{k-1}\right).}
+Expanding the right side gives
+\[
+ k^2-2ak^{3/2}+\tfrac89 k+a\sqrt{k}-\tfrac89+\frac{a}{4\sqrt{k}}+O(k^{-1}).
+\]
+In particular the coefficient of $\sqrt{k}$ in this lower bound is positive. This expansion is a consequence of the exact bound, with no assertion of sharpness.
+
+\subt{What changes after integer rounding}
+Each entry is a necessary length from the indicated formula. Section 7 adds the earlier bounds of Moenius.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$k$ & [Vos26] formula & Theorem 1 & Theorem 2 & Gain over [Vos26]\\\midrule
+30 & 618 & 622 & 622 & 4\\
+100 & 8\,206 & 8\,212 & 8\,212 & 6\\
+1\,000 & 941\,267 & 941\,290 & 941\,291 & 24\\
+10\,000 & 98\,123\,292 & 98\,123\,365 & 98\,123\,366 & 74\\
+\bottomrule\end{tabular}
+\end{center}
+\code{Example.lean} checks the two numerical comparisons for $k=1000$. The separate integer script \code{compare.py} reproduces the table.
+\newpage
+\sect{2\quad Short differences and the initial density estimate}
+Translate the set into $[0,\Delta]$ and write $b_1<\cdots<b_k$. For $2t\le k$ put
+\[
+ m_t=kt-\tfrac12t(t+1),\qquad
+ P_t=2\sum_{d=1}^t\sum_{r=0}^{d-1}r(2r+1).
+\]
+The $m_t$ differences $b_{i+d}-b_i$ with $1\le d\le t$ are distinct positive integers. Their sum is at least $m_t(m_t+1)/2$. For a fixed $d$ the sum telescopes to the sum of the last $d$ marks minus the sum of the first $d$. Subtracting this from $d\Delta$ leaves
+\[
+ \sum_{r=0}^{d-1}\big((b_{1+r}-b_1)+(b_k-b_{k-r})\big).
+\]
+For each $r$, the two spans in parentheses are sums of $2r$ distinct positive adjacent gaps. The two groups are disjoint since $2d\le k$. Thus the parentheses are at least $r(2r+1)$. Summing gives
+\begin{equation*}
+ m_t(m_t+1)+P_t\le t(t+1)\Delta . \tag{1}
+\end{equation*}
+For $2\le k\le29$ take the following values of $t$.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+$k$ & $2$--$3$ & $4$--$5$ & $6$--$13$ & $14$--$24$ & $25$--$29$\\
+$t$ &1&2&3&4&5\\\bottomrule
+\end{tabular}
+\end{center}
+Taking ceilings on the lower bound for $\Delta$ in (1) gives
+$(k-0.942\sqrt{k-1})^2\le\Delta+1$ throughout this range. These 28 rational checks use $\lfloor 1000\sqrt{k-1}\rfloor/1000$ in place of the square root, in the conservative direction. See \code{ShortTable.lean}. At $k=1$ the result is immediate. Since $0.942<a<1$, this proves the first inequality of Theorem 1 in the small range.
+
+For $k\ge30$ write $n=k-1$. Taking $t=5$ and dropping $P_5$ gives
+\[
+ 30 N\ge (5n-10)(5n-9),\qquad N\ge600,\qquad 400N\ge289n^2.
+\]
+The last two inequalities follow by expansion at $n=29$. This elementary estimate suffices to control the scale
+\[
+ H=\sqrt{2nN},\qquad D=(N-1)/H.
+\]
+In fact $N\ge20n$ and $N-1\ge(599/600)N$ imply $D\ge3$. Also
+\begin{equation*}
+ \frac{H}{D^3}=\frac{4n^2N^2}{(N-1)^3}\le
+ \frac{1600}{289}\left(\frac{600}{599}\right)^3 <\frac{28}5,\qquad n\le3D^2. \tag{2}
+\end{equation*}
+Here $D$ is a dimensionless scaled length. The diameter in integer units is denoted by $\Delta$ throughout.
+\newpage
+\sect{3\quad The one-sided renewal estimate}
+Here $\A\subseteq\{1,\dots,N\}$ and $k\ge30$. Use the triangular ramp $p(u)=2(1-u)\mathbf1_{[0,1]}(u)$, with autocorrelation $K(v)=4/3-2|v|+2|v|^3/3$ for $|v|\le1$ and zero otherwise. For $x\ge0$ let
+\[
+ U(x)=\sum_{j=0}^{\lfloor x\rfloor}\frac{(-1)^j(x-j)^j}{j!}e^{x-j},
+ \quad R(x)=U(x)-U(x-1),\quad E(x)=U(x)-2x-\tfrac23 ,
+\]
+where $U(x)=0$ for $x<0$. Put $T(x)=R(D+1-x)-1$ on $[0,D+1]$.
+We use the following results from Voskresenskii's formalization [2], with the analytic inputs rechecked in the accompanying Lean sources.
+\begin{align*}
+ \int_0^{D+1}p(x-v)T(x)\,dx &=1 \quad (0\le v\le D),\\
+ \int_0^{D+1}T(x)^2\,dx &\le D+\tfrac23+2\max(E(D+1),0),\\
+ 2\sum_{j=1}^{N-1}K(j/H)&\le H-\tfrac43+\tfrac{1}{2H}.
+\end{align*}
+For $F(x)=\sum_{b\in\A}p(x-(b-1)/H)$, the first identity gives $\int FT=k$. In $\int F^2$, the diagonal contributes $4k/3$ and each positive difference appears at most once. The last inequality and Cauchy--Schwarz now give, with $e=\max(E(D+1),0)$,
+\begin{equation*}
+ k^2\le (D+2/3+2e)(H+4n/3+1/(2H)). \tag{3}
+\end{equation*}
+
+\subt{The refinement from seven nodes to thirteen}
+On $[2,3]$ we have $U(x)=e^x-(x-1)e^{x-1}+(x-2)^2 e^{x-2}/2$. At $x=2+j/12$ for $0\le j\le12$, use
+\[
+ 1.0869040<\exp(1/12)<1.0869041 .
+\]
+These endpoints follow from the verified bracket for $\exp(1/6)$ by squaring. Integer powers with exponents $24+j,12+j,j$ give $|E(x)|\le21/5000$ at the nodes. Between them the second derivative bound $4/3$ from [2] gives interpolation error at most $1/864$. Thus $|E|\le27/5000$ on $[2,3]$. The identity
+\[
+ E(x)=\int_0^1(2u-1)E(x-u)\,du\qquad(x\ge1)
+\]
+bounds the supremum on each next unit interval by half the preceding one. Indeed the next supremum is at most half the larger of the two, by the integral of $|2u-1|$. Consequently
+\begin{equation*}
+ 0\le e\le(27/5000)2^{1-\lfloor D\rfloor} . \tag{4}
+\end{equation*}
+The corresponding constant in the seven-node proof is $1/100$. The full verification of (3)--(4) is in \code{SidonAllN5a.AV26\_raw}.
+\newpage
+\sect{4\quad Recovering the finite correction}
+Let $m=\lfloor D\rfloor\ge3$. The sequence $(m+1)^3 2^{1-m}$ is at most 16, since the ratio of successive terms is at most $(5/4)^3/2<1$. Combining (2) and (4) gives
+\[
+ 2eH\le 2\cdot\frac{27}{5000}\cdot\frac{28}5\cdot16
+ =0.96768<0.97.
+\]
+Write $x=\sqrt N$, $z=a\sqrt n$, $b=z/x=4n/(3H)$,
+$r=1-2eH$, and $t=1/(4n)+1/(3H)$. Then $0.03\le r\le1$ and $t<0.03$ because $n\ge29$ and $H\ge 100$. Retaining $N-1$ in the definition of $D$ gives the key inequality
+\begin{align*}
+ k^2 &\le (N-r+2H/3)\left(1+b+\frac{1}{2H^2}\right)\notag\\
+     &\le (x+z)^2-r(1+b)+t . \tag{5}
+\end{align*}
+Here $(N+2H/3)(1+b)=(x+z)^2$ exactly. The last summand in the product is at most $N/(2H^2)+1/(3H)=t$. Thus $k\le x+z$. Completing the square gives $(\sqrt{k-1}-a/2)^2\le x-7/9$. Substituting back proves Theorem 1.
+
+\subt{A remainder tending to zero}
+We claim $(k-z)^2\le N-r+t$. Otherwise $y=x-(k-z)$ satisfies $0\le y\le x$ and $y(2x-y)<r-t\le1$. Therefore $yx<1$, so $y^2\le 1/N\le t$ by $N\ge20n$. This implies $2xy<r$, hence $2zy\le rb$. But then
+\[
+ (x+z)^2-k^2=y(2x-y)+2zy<r-t+rb,
+\]
+contradicting (5). To bound the remainder uniformly, observe that
+$(m+1)^5 2^{1-m}\le526$ for $m\ge3$. Check $m=3,4,5,6$ and use the ratio bound $(8/7)^5/2<1$ thereafter. Using (2), (4) and $H\ge2n$,
+\[
+ n(2eH+t)\le \frac{54}{5000}\cdot\frac{28}5\cdot3\cdot526+\frac14+\frac16<96.
+\]
+It follows that $(k-z)^2\le N-1+96/n$. Taking $N=\Delta+1$ and combining with Theorem 1 gives Theorem 2. For $k<30$ the first theorem alone suffices.
+\subt{Rounding matters}
+For fixed $k\ge2$ the thresholds from $V$, Theorem 1 and Theorem 2 are the ceilings of
+\[
+ (k-a\sqrt{k-2/9})^2,\quad (k-a\sqrt{k-1})^2,\quad
+ (k-a\sqrt{k-1})^2+1-\min(1,96/(k-1)).
+\]
+Relative to $V$ in $1\le N\le10^6$, the integer upper bound decreases at 15\,469 lengths using Theorem 1, and at 16\,181 using Theorem 2. These counts come from a separate integer calculation.
+\newpage
+\sect{5\quad A second route through the Carter--O'Bryant--Tao construction}
+This section records a separate finite optimization in the framework of [3]. The proofs of Theorems 1 and 2 above require no optimized numerical windows. The additional route also covers sets with repeated differences.
+
+\subt{A rational certificate}
+Normalize the window width to 1 and take the ambient length to be 2. Each outcome $i$ has probability $p_i$, a window with cell masses $X_{i\ell}$ for $0\le\ell<J$ and a reversed table $Y_{ij}$ for $0\le j<3J$. All entries are nonnegative. Every window has mass one and $Y_{ij}=1$ for $J\le j<2J$. The finite checks are
+\[
+ \sum_i p_i\sum_{\ell=0}^{J-1} X_{i\ell}Y_{i,j+\ell}\ge1
+ \quad(0\le j\le2J).
+\]
+The continuous convolution interpolates adjacent knots linearly, in reversed order. Write
+\[
+ A_0=\frac1J\E\sum_jY_{ij}^2-2,\quad
+ B_0=J\E\sum_\ell X_{i\ell}^2,\quad
+ b_0=2\sqrt{A_0B_0},\quad k_0=4(1+\sqrt{B_0/A_0})^2.
+\]
+The original $k_0$ is invariant under normalization. The optimized data have five outcomes and $J=256$. The certified choices below serve different size thresholds.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Source & $b_0$ upper bound & $k_0$ (approx.) & First eligible $k$ under [3]\\\midrule
+{}[3], App.\ A.2 & 1.8898801 & 29.998698 & 30\\
+\code{M256} & 1.889479980 & 29.999979 & 30\\
+\code{FinalCert} & 1.887336195408 & 43.903564 & 44\\
+\bottomrule\end{tabular}
+\end{center}
+We alternated boundary-table optimization with joint updates of the window masses and outcome probabilities on successively finer grids. Entries were rounded, deficient knots repaired upwards and checked again with integers. The search compared one, three and five outcomes. Global optimality is open for these finite choices. The data files, original-format checks and Lean proofs allow independent verification without the search software.
+
+\subt{A different choice of scale}
+Suppose every nonzero difference has multiplicity at most an integer $g$ with $1\le g<k$. For any positive scale $u$, the argument below gives
+\begin{equation*}
+ k^2\le\left(g+\frac{(k-g)B_0}{u}\right)
+   \left(\max(\Delta+1,2u)+A_0u\right). \tag{6}
+\end{equation*}
+Choose positive $c,\rho$ with $A_0\rho\le c$, $B_0\le c\rho$ and $c+2\rho\le5.57$. For $k\ge30$ put $v=\sqrt{k-g}$ and $q=k-cv$. Since $k>5.57\sqrt{k-1}$, $q>2\rho v$. Substituting $u=\rho vq/g$ into (6) rules out $g(\Delta+1)<q^2$. Indeed the first factor is at most $g(1+cv/q)$ and the second would be strictly below $(q^2+cvq)/g$.
+\newpage
+\sect{6\quad Finite proof of the scale inequality}
+Translate the marks into $[0,\Delta]$. Replace each mark $a$ by the block $aM+j$, $0\le j<M$, for a positive integer $M$. Split each window cell into $L$ equal parts with mass $X_{i\ell}/L$ per part, giving weights $W_i$. Repeat table entries $L$ times and extend the plateau of ones by $S-2JL$ places, where $S=\max((\Delta+1)M,2JL)$. Denote the result by $Z_i$.
+
+For every block position $q$, $\E\sum_r W_i(r)Z_i(r+q)\ge1$. On either edge this follows by interpolation of the finite checks. In the middle all referenced table entries equal one. Put
+\[
+ f_i(s)=\sum_{a\in\A}\sum_{0\le j<M}W_i(s-aM-j)
+\]
+with zero extension. The preceding inequality implies $\E\sum_s f_i(s)Z_i(s)\ge kM$. Expanding the energy gives
+\[
+ \sum_s f_i(s)^2\le gM+(k-g)M^2\sum_r W_i(r)^2.
+\]
+To see this, keep all ordered pairs of distinct marks together with $g$ diagonal pairs. For fixed $r,t,j$, a collision $r+aM+j=t+bM+j'$ fixes $j'$ modulo $M$, hence also $a-b$. At most $g$ retained pairs can contribute. Summing the contributions using unit mass gives $gM$. Cauchy--Schwarz bounds the remaining $k-g$ diagonal terms individually by $M^2\sum W_i^2$.
+
+Now $\E\sum W_i^2=B_0/(JL)$ and $\E\sum Z_i^2=S+A_0JL$. Weighted Cauchy--Schwarz, division by $M^2$ and density of $JL/M$ in the positive reals give (6). In particular \code{FinalCert} allows
+\[
+ \boxed{\quad g(\Delta+1)\ge
+ \left(k-0.943668097704\sqrt{k-g}\right)^2,\quad k\ge30,\quad 1\le g<k.\quad}
+\]
+Here $\rho=2.3129882189199$. Lean verifies the general bound on $T\subseteq\{0,\dots,\Delta\}$ using the predicate \code{GammaEnergy.Golomb}. For $g=1$ the first route gives a stronger bound.
+
+\subt{Verification}
+The main proofs use Lean 4.34.1. The source archive includes the two rational witnesses, the scripts for integer comparisons and instructions for independent verification. The file \code{NOTICE} identifies the adapted source modules. The optimization process only supplies candidate witnesses. The inequalities follow from the verified data.
+\newpage
+\sect{7\quad Comparison with earlier work}
+Moenius [5, Theorems 1.1 and 1.2] gives
+\[
+ h(N)\le B(N)=\sqrt N+aN^{1/4}+\tfrac13\quad (N\ge1),\qquad
+ \Delta>(k-a\sqrt{k-1})^2+\tfrac29k\quad (k\ge483).
+\]
+The diameter inequality there is strictly stronger than Theorem 2 throughout its range. To compare the size formulas, put $x=N^{1/4}$. Theorem 1 minus $B(N)$ is
+\[
+ \tfrac19-\frac{7a/9}{x+\sqrt{x^2-7/9}} .
+\]
+This increases with $x$ and vanishes at $x=19\sqrt2/8$, where $N=130321/1024$. Thus $B(N)$ gives a smaller real upper bound for every integer $N\ge128$. Below that cutoff Theorem 1 gives a strictly smaller integer part only at $N=1,15,22,30,40,64$. This compares two formulas, without claiming improved exact values for small rulers.
+
+\subt{Minimum interval lengths from the respective inequalities}
+Inverting $B$ gives $N\ge (k+1/9-a\sqrt{k-1/9})^2$. The strict diameter inequality of [5] requires $N>1+(k-a\sqrt{k-1})^2+2k/9$.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+$k$ & $V$ & Thm.\ 1 & Thm.\ 2 & [5] size & [5] diameter\\\midrule
+30 & 618 & 622 & 622 & 623 & ---\\
+100 & 8\,206 & 8\,212 & 8\,212 & 8\,225 & ---\\
+1\,000 & 941\,267 & 941\,290 & 941\,291 & 941\,480 & 941\,513\\
+10\,000 & 98\,123\,292 & 98\,123\,365 & 98\,123\,366 & 98\,125\,483 & 98\,125\,588\\
+\bottomrule\end{tabular}
+\end{center}
+The script \code{benchmarks.py} checks these comparisons with integer arithmetic. It also checks that the size formula of [5] yields at least the threshold of Theorem 2 for $15\le k<483$. The two main Lean theorems use no result of [5]. The numerical comparisons, earlier theorems and asymptotic expansions lie outside those formal proofs.
+
+For repeated differences, see also the renewal approach of Tiruviluamala [6] and the work of Hashimoto [7]. Sections 5 and 6 give explicit witnesses for the construction in [3]. The cutoff $k\ge30$ for \code{FinalCert} uses the scale in (6). The original cutoff of that witness would give $k\ge44$.
+\subt{References and disclosure}
+\small
+{}[1] T. Tao and contributors, \href{https://github.com/teorth/optimizationproblems/blob/main/constants/5a.md}{Optimization problems, constant 5a}. Comparison uses the displayed [Vos26] formula.\\
+{}[2] A. Voskresenskii, \href{https://doi.org/10.5281/zenodo.25464862}{An Unconditional All-$N$ Closed-Form Upper Bound for Finite Sidon Sets, Quantitative Modular Equidistribution, and Symmetric Wishart--Tao Barriers}. Adapted Lean code from \href{https://github.com/patators-commits/erdos-30-sidon-5a-all-n/tree/ed78ad7005ea20604655b1de0acbea874f965ca6}{commit ed78ad7}, Apache 2.0.\\
+{}[3] D. Carter, K. O'Bryant and T. Tao, \href{https://arxiv.org/abs/2610.36207v2}{On the diameter and distribution of Sidon sets}, especially Theorem 2.3 and Appendix A.2.\\
+{}[4] P. Cintioli, \href{https://arxiv.org/abs/2612.00687v3}{On the Distribution of Dense Golomb Rulers}, including the WT optimization barrier and renewal construction.
+
+{}[5] M. Moenius, \href{https://doi.org/10.5281/zenodo.25231692}{Explicit lower-order terms in the diameter and size bounds for Sidon sets}. \href{https://github.com/doubleMcyber/sidon-lower-order/blob/eb4a147c445a7a82b9fc7718cd9d7bcdf27bbf2c/paper/paper.tex}{Source at eb4a147}.\\
+{}[6] N. Tiruviluamala, \href{https://doi.org/10.5281/zenodo.25461842}{Exact Continuous Renewal Bounds for Sidon Sets and gamma-Golomb Rulers}.\\
+{}[7] K. Hashimoto, \href{https://doi.org/10.5281/zenodo.24938744}{On the Uniform Distribution, Diameter, and Shifted-Rank Polymatroid Bounds for Sidon Sets and Golomb Rulers}.
+
+AI tools assisted with the mathematical arguments, optimization, programming, formalization, checks and writing. No claim of priority or endorsement by the cited authors is made.
+\end{document}
+

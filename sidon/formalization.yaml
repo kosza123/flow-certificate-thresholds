@@ -1,0 +1,130 @@
+version: v0.4
+project:
+  name: "A finite correction for Sidon sets"
+  description: >-
+    A finite set of integers is Sidon if distinct unordered pairs, with
+    repetition allowed, have distinct sums. Put a = 2√2/3. For each
+    positive integer N and every nonempty Sidon subset of {1,…,N} of
+    size k, we prove k ≤ √N + a√(k−1). Hence the maximum size h(N)
+    satisfies h(N) ≤ √N + 4/9 + a√(√N−7/9). For any k ≥ 2 integer
+    marks forming a Sidon set, we also prove that their diameter is
+    at least (k − a√(k−1))² − min(1,96/(k−1)). The proof combines
+    short differences with a refinement of Voskresenskii's renewal
+    estimate. The finite correction leaves the leading upper bound
+    on the asymptotic constant in problem 5a unchanged. Stronger
+    estimates for large sets have been given by Moenius.
+  authors: ["Filip Majchrzak"]
+  responsible_maintainers: ["Filip Majchrzak"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.NT, math.CO]
+  msc2020: [11B30, 11B75]
+sources:
+  - title: "A finite correction for Sidon sets"
+    authors: ["Filip Majchrzak"]
+    type: paper
+    location: "manuscript/Sidon.pdf in this repository, Theorems 1 and 2"
+    relationship: formalizes
+    note: >-
+      The two inequalities from Theorem 1 are compared separately.
+      The third declaration is Theorem 2 for arbitrary integer marks.
+      The paper's other estimates and numerical comparisons are outside
+      this selection.
+  - title: "An Unconditional All-N Closed-Form Upper Bound for Finite Sidon Sets, Quantitative Modular Equidistribution, and Symmetric Wishart–Tao Barriers"
+    authors: ["Aleksei Voskresenskii"]
+    type: paper
+    id: "10.5281/zenodo.25464862"
+    location: "https://doi.org/10.5281/zenodo.25464862"
+    relationship: adapts
+    note: >-
+      The one-sided renewal proof of the all-length bound supplies the
+      analytic argument. We change the interpolation, keep the endpoint
+      term in the product and use short differences to control density and
+      small cardinalities. The comparison is to the displayed upper bound
+      √N + (2√2/3)N^(1/4) + 4/9.
+  - title: "Optimization problems, constant 5a"
+    authors: ["Terence Tao and contributors"]
+    type: other
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/5a.md"
+    relationship: background
+    note: "The definitions of h(N) and the limiting constant give the context of the finite correction."
+  - title: "Explicit lower-order terms in the diameter and size bounds for Sidon sets"
+    authors: ["Marlon Moenius"]
+    type: paper
+    id: "10.5281/zenodo.25231692"
+    location: "https://doi.org/10.5281/zenodo.25231692"
+    relationship: background
+    note: >-
+      Moenius gives a stronger diameter estimate for k ≥ 483 and an
+      all-length estimate with additive term 1/3, stronger for large N.
+      These comparisons concern the literature and are outside the
+      formalized proofs.
+related_formalizations:
+  - id: "https://github.com/patators-commits/erdos-30-sidon-5a-all-n/tree/ed78ad7005ea20604655b1de0acbea874f965ca6"
+    relationship: builds-on
+    note: >-
+      SidonAllN5a carries adapted definitions, elementary counting, cubic
+      autocorrelation, renewal identities and the scalar inequality from
+      Voskresenskii's Apache-2.0 development. See NOTICE for the changes.
+      The finite-correction proof was first written for Lean 4.34.1.
+      This version ports it to 4.35.0 and adds the comparison modules.
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: adapts
+    note: >-
+      The definitions of IsSidon, Finset.maxSidonSubsetCard and Erdos30.h
+      follow the Formal Conjectures formulation of Erdős problem 30 via
+      Voskresenskii's Defs.lean. Challenge repeats these definitions so
+      that its imports are confined to Mathlib.
+status:
+  scope: >-
+    The three declarations cover nonempty sets in positive intervals, the
+    maximum size in every such interval, and integer sets of size at least
+    two. They give necessary inequalities. Exact extremal sizes, optimality,
+    computation of the limsup, numerical optimization and counts of changes
+    after rounding are outside the comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: PalomarSidon.card_bound
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: PalomarSidon.max_card_bound
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: PalomarSidon.diameter_bound
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI Codex"]
+      tool_setup: >-
+        AI assistance was used for the mathematical argument, Lean proofs,
+        manuscript and checks. Codex prepared the module port, the comparison
+        interface and the metadata. Lean and Mathlib check the finite
+        inequalities, including exact rational and integer computations.
+  notes: >-
+    Filip Majchrzak directed the project. The three intentional holes in
+    Challenge.lean mark the statement templates. The proof counts refer
+    to Solution.lean and all of its dependencies.
+fidelity:
+  divergences: >-
+    The comparison uses unordered sums throughout. For integer marks
+    Solution derives the nonzero ordered difference condition used by the
+    diameter proof. The first two proof lemmas accept degenerate inputs
+    under Lean's total square root. The public statements retain the paper's
+    positivity and nonemptiness restrictions. Nonemptiness in the last
+    statement supplies Lean's minimum and maximum and follows from k ≥ 2.
+review:
+  status: self-assessed
+  notes: >-
+    The project has undergone AI-assisted checks. External human peer review
+    and priority are unestablished. No endorsement by cited authors is claimed.
+acknowledgements: "Aleksei Voskresenskii for the renewal proof and Lean source, the Formal Conjectures contributors, and the Lean and Mathlib communities."

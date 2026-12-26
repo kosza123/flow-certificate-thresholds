@@ -1,0 +1,28 @@
+A finite correction for Sidon sets
+Filip Majchrzak, with AI assistance from OpenAI Codex.
+Distributed under the Apache License, Version 2.0. See the repository LICENSE.
+
+The SidonAllN5a directory contains portions of a Lean formalization by
+Aleksei Voskresenskii. Copyright (c) 2026 Aleksei Voskresenskii.
+Source under the Apache License, Version 2.0
+https://github.com/patators-commits/erdos-30-sidon-5a-all-n/tree/ed78ad7005ea20604655b1de0acbea874f965ca6
+https://doi.org/10.5281/zenodo.25464862
+
+Adaptation history
+
+* Defs and ElementarySidon carry the upstream definitions and elementary
+  proofs. The Sidon and maximum-size definitions follow Formal Conjectures
+  as credited upstream. Challenge repeats the definitions needed to state
+  the results, with added documentation and restricted Mathlib imports.
+* PolynomialCertificates preserves the cubic-kernel autocorrelation argument.
+* RenewalCore and Renewal adapt Renewal.lean. The new interpolation uses
+  thirteen nodes and yields the dyadic coefficient 27/5000.
+* ScalarCore and SidonMain adapt SidonMain.lean. A record of analytical
+  inputs is supplied by concrete proofs. The scalar estimate is exposed
+  before the previous final relaxation, with the strengthened remainder.
+* This Palomar version ports the main proof from Lean 4.34.1 to 4.35.0.
+  It adjusts imports and module visibility, omits unrelated estimates and
+  supplies statement and proof interfaces. The diameter interface converts
+  the unordered-sum property to uniqueness of nonzero ordered differences.
+
+References to upstream authors imply no endorsement or collaboration.

@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite the preprint and its verification certificate."
+type: dataset
+title: "The minimum LCM for distinct covering systems with minimum modulus 8"
+authors:
+  - family-names: Majchrzak
+    given-names: Filip
+    orcid: "https://orcid.org/0009-0007-3475-8900"
+version: "1.0"
+date-released: 2026-12-31
+url: "https://github.com/kosza123/flow-certificate-thresholds/releases/tag/m8-15120-v1.0"
+license: CC-BY-4.0

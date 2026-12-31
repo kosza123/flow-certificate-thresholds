@@ -1,0 +1,131 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=23mm,bottom=23mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[hidelinks,pdfauthor={Filip Majchrzak},pdftitle={The minimum LCM for distinct covering systems with minimum modulus 8}]{hyperref}
+\definecolor{ink}{HTML}{102B4C}
+\definecolor{sea}{HTML}{006955}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{sea} SAPIO MORPHEUS\quad /\quad M8 EVOLUTION}
+\fancyhead[R]{\sffamily\small\color{ink}Preprint v1.0}
+\fancyfoot[L]{\sffamily\small\color{ink}Filip Majchrzak\quad /\quad 31 December 2026}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\sect}[1]{\par\medskip{\sffamily\large\color{sea}\bfseries #1\par}\nobreak}
+\newcommand{\titleline}[1]{{\LARGE\sffamily\bfseries\color{ink}#1\par}\nobreak\smallskip}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\begin{document}
+\titleline{The minimum LCM for distinct covering systems\\with minimum modulus 8}
+{\large Filip Majchrzak}\qquad{\sffamily Sapio Morpheus, Poland}\par\href{https://orcid.org/0009-0007-3475-8900}{\small ORCID 0009-0007-3475-8900}
+
+\textbf{Abstract.} We exclude period $15\,120$ by a computer-assisted proof. Together with the earlier exclusions of Majchrzak and a construction of Zhang, this gives $L_{\min}(8)=20\,160$, the minimum-modulus-eight case of Zhang's conjecture. Projecting each congruence onto 432 fibres of size 35 makes it possible to reason about many choices of residues at once. The proof uses a single tree of integer inequalities. It starts with one normalized congruence and requires no assumption that a historical search exhausted the other branches.
+
+\sect{1\quad Statement and consequence}
+A distinct covering system is a finite collection of congruences with pairwise distinct moduli such that every integer satisfies at least one of them. Write $L_{\min}(8)$ for the least possible least common multiple of the moduli when their minimum is exactly 8.
+
+\textbf{Theorem 1 (computer-assisted).} Let $N=15\,120$ and $D=\{d:d\mid N,\ d\ge8\}$. For every family of residues $(r_d\bmod d)_{d\in D}$, there exists $z\bmod N$ such that
+\[
+                      z\not\equiv r_d\pmod d\qquad(d\in D).
+\]
+In particular no distinct covering system of minimum modulus 8 has least common multiple 15\,120.
+
+Any proposed cover using only a subset of $D$ can be enlarged to use all 73 moduli by adding arbitrary congruences. Translation sets $r_8=0$ without changing the existence of a cover. This is the only initial condition in the expanded proof.
+
+\textbf{Corollary using [1,2].} $L_{\min}(8)=20\,160$.
+
+\textit{Proof.} The least common multiple must be a multiple of 8. The exclusion in the Result paragraph of [2] treats all such multiples below $20\,160$ except $15\,120$. Theorem 1 excludes that period. Zhang's construction [1] attains $20\,160$. $\square$
+
+\sect{Scope}
+The current certificate concerns only Theorem 1. The other exclusions and the upper bound enter the corollary as separate cited results. The present verification does not repeat those earlier computations. AI tools assisted in developing the argument, programs and text. This preprint has not undergone external peer review. No priority claim or proof-assistant formalization is asserted.
+
+\newpage
+\titleline{The fibre inequality}
+\sect{2\quad Forgetting two coordinates}
+The Chinese remainder theorem identifies a residue modulo $N$ with a triple in
+\[
+  \mathbb Z/432\mathbb Z\times\mathbb Z/5\mathbb Z\times\mathbb Z/7\mathbb Z.
+\]
+Write $g=\gcd(d,35)$ and $m=d/g$. A congruence modulo $d$ reaches precisely those fibres $x$ for which $x\equiv r_d\pmod m$. Inside each reached fibre, it covers the whole rectangle, a row, a column, or a cell according as $g=1,5,7,35$. We retain only the projected residue modulo $m$.
+
+Suppose a fibre has received $R$ rows, $C$ columns and $s$ cells, counting repetitions. Put
+\[
+ a=\pos{5-R},\qquad b=\pos{7-C},\qquad t=\pos{ab-s},
+ \qquad \pos{u}=\max(0,u).
+\]
+Set $t=0$ if a whole rectangle has been assigned there. Otherwise at least $a$ rows and $b$ columns survive the row and column assignments. The cell assignments remove at most $s$ points of their product. Thus $t$ is a lower bound for the actual number of uncovered points for every labelling. A cover requires all final demands $t_x$ to vanish.
+
+\textbf{Lemma 2.} In a reached fibre the decrease of $t$ for the next assignment is exactly
+\[
+ c_1=t,\quad c_5=\min(t,b),\quad c_7=\min(t,a),\quad c_{35}=\min(t,1).
+\]
+Each quantity is nonincreasing under further assignments.
+
+\textit{Proof.} For $t>0$ the product $ab$ decreases by $b$ or $a$ after one row or column. Adding a cell increases $s$ by one. Truncation at zero gives the stated minima. A whole assignment eliminates the demand. If $t=0$ it stays zero. All three of $a,b,t$ are nonincreasing. $\square$
+
+\sect{3\quad A sufficient obstruction}
+Let $F$ denote the free moduli. For nonnegative integer weights $w_x$, define
+\[
+ \Delta=\sum_x w_x t_x-
+ \sum_{d\in F}\max_{0\le u<m_d}
+     \sum_{\substack{x\bmod432\\ x\equiv u\pmod{m_d}}}
+          w_x c_{g_d}(x).
+\]
+Every completion with zero demands has $\Delta\le0$. Indeed, telescope the decrease of the weighted demand in any order. Lemma 2 bounds each decrease by the corresponding current maximum. Consequently a strictly positive $\Delta$ closes the node. We do not infer existence from a failed test.
+
+\newpage
+\titleline{Why the finite tree suffices}
+\sect{4\quad Complete branching}
+Choose any free modulus $d$. A residue modulo $m_d$ hitting only zero-demand fibres may be replaced by any one hitting positive demand. The old fibres remain at zero without this assignment and the new ones can only benefit. A state with all demands already zero is rejected by the checker.
+
+The two prime-power coordinates of $x$ form trees of depths four and three, with digits read from least to most significant. A fixed projected class marks a path down each tree up to the corresponding precision. At each vertex one may permute unmarked children together with their subtrees. These automorphisms fix each assigned projected class setwise. They permute future classes at every available precision and carry complete zero-demand continuations to complete zero-demand continuations.
+
+For each active fibre $x$, take the first unmarked child encountered along either path to the smallest unmarked sibling and take the subsequent digits to zero. Leave all earlier marked steps unchanged. The resulting pair gives a representative $y$ modulo 432. For any live class choose an active $x$ in it. The automorphism just described sends its class to $y\bmod m_d$. Therefore it suffices to visit the distinct such residues in increasing order. Extra representatives would be harmless. Weights at a leaf are stored once per active representative and assigned to all members before computing the maxima over \emph{all} projected residues.
+
+\sect{5\quad Exhaustion and arithmetic}
+Each internal node fixes a previously free modulus. The checker derives the required children again from its current assignments. Each leaf proves $\Delta>0$. Induction from the leaves excludes a zero-demand completion at the root and hence a covering. No optimizer decision is used as a proof rule.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}\toprule
+Expanded tree rooted at $r_8=0$ & Count \\ \midrule
+Branching nodes & 5\,461\,630 \\
+Strict integer inequalities & 39\,533\,018 \\
+Total nodes & 44\,994\,648 \\
+Minimum positive weighted difference & 1 \\ \bottomrule
+\end{tabular}
+\end{center}
+The last entry is in certificate weight units. Each weight is below $2^{32}$. Both the demand and the capacity sum are bounded by $73\cdot15\,120\cdot(2^{32}-1)<2^{53}$. Both supplied checkers use signed 64-bit sums. The heuristics for choosing weights and branching order may use floating point.
+
+\newpage
+\titleline{Reproduction and dependencies}
+\sect{6\quad Single-tree verification}
+Download the complete source archive of the
+\href{https://github.com/kosza123/flow-certificate-thresholds/releases/tag/m8-15120-v1.0}{version 1.0 release}
+and extract it. The certificate is one Zstandard stream divided into 18 files in byte order. From the extracted directory, run \texttt{bash verify.sh} on Linux with GNU C++17, GNU coreutils and Zstandard. The script checks the hashes of all pieces, compiles the checker and runs six rejection tests before verifying the tree. Equivalently, the core verification commands in Bash are
+\begin{verbatim}
+set -eo pipefail
+export LC_ALL=C
+sha256sum --quiet -c CERTIFICATE.sha256
+g++ -std=c++17 -O3 fold.cpp -o check
+cat certificate/m8.zst.part-??? | zstd -qdc | ./check
+\end{verbatim}
+Require exit status zero and the exact message
+\begin{verbatim}
+VERIFIED 8:0 calls 44994648 leaves 39533018 min_gap 1
+\end{verbatim}
+The optional \texttt{bash verify.sh --plain} computes each capacity by direct summation. The two checkers share their branching logic. The faster checker sums through divisors of 432, combining disjoint congruence classes at each step. For each divisor it takes the maximum of each of the four capacity types separately and counts only free moduli.
+
+\sect{7\quad Format of the proof}
+The uncompressed stream is a preorder traversal rooted at $r_8=0$. Each opcode occupies two bytes. A free modulus denotes a split whose children are regenerated in increasing projected residue order. Codes $0,1,2$ give unsigned leaf weights of widths $4,1,2$ bytes respectively, one per active representative in increasing order modulo 432. All fields are little-endian. The checker rejects an invalid or repeated modulus, a state with no positive demand, a nonpositive difference, missing bytes or trailing bytes. No external subproofs or historical search lists are needed.
+
+SHA-256 of the uncompressed stream\par
+{\footnotesize\ttfamily d044762b4f14124fe18fc38dc70c9ef3ee7612288071a5c65f6ce685374ee809}
+
+\sect{References}
+[1] Jiheng Zhang. \emph{Small-LCM Distinct Covering Systems via Segmented Local Search}. 2026. \href{https://arxiv.org/abs/2611.01282}{arXiv:2611.01282}.
+
+[2] Filip Majchrzak. \emph{No distinct covering system with minimum modulus 8 has lcm 10080}. Version 1.1.0, 2026. \href{https://doi.org/10.5281/zenodo.25570401}{doi:10.5281/zenodo.25570401}.
+
+
+\smallskip
+{\small\sffamily\color{sea}Filip Majchrzak, 2026. Article licensed under CC BY 4.0.}
+\end{document}

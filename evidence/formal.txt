@@ -1,0 +1,53 @@
+Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Checking Cover20160.lean
+Checking Fiber.lean
+Checking Weight.lean
+Checking Folding.lean
+Checking Orbits.lean
+Checking Root.lean
+Checking Link.lean
+Checking Minimum.lean
+Checking Density.lean
+Checking Candidates.lean
+Checking Bytes.lean
+Checking Reduction.lean
+Checking M8Lean.lean
+M8Minimum.upper : M8Minimum.Realized 20160
+M8Reduction.candidate {N : ℕ} (h : M8Minimum.Realized N) (hlt : N < 20160) : N ∈ M8Candidates.candidates
+M8Link.theorem_one_of_tree (tree : M8Link.Tree {8} fun x => 0) (r : ℕ → ℕ) : ∃ z, ∀ d ∈ M8Fiber.D, ↑z % d ≠ r d % d
+M8Bytes.exclusion_of_accepted {b : ByteArray} (h : M8Bytes.Accepted b) : ¬M8Minimum.Realized 15120
+M8Reduction.minimum_of_bytes {b : ByteArray} (hb : M8Bytes.Accepted b)
+  (others : ∀ m ∈ M8Reduction.auxiliary, ¬M8Minimum.Realized m) : M8Minimum.Minimum 20160
+'M8Fiber.card_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Fiber.demand_le_uncovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Fiber.project_cover_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Weight.Cell.demand_hit_add_gain' depends on axioms: [propext, Quot.sound]
+'M8Weight.Cell.gain_hit_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Weight.leaf_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Weight.leaf_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Fold.top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Fold.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Fold.ternary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Fold.fold_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Fold.parent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Weight.Certificate.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Orbits.branch432' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Orbits.Path.eq_canonical_of_selects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Orbits.representative_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Root.exclusion_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Link.rep_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Link.theorem_one_of_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Bytes.parse_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Bytes.exclusion_of_accepted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cover20160.auditedCover' depends on axioms: [propext, Quot.sound]
+'M8Minimum.upper' depends on axioms: [propext, Quot.sound]
+'M8Minimum.minimum_of_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Density.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Candidates.card_periods' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Candidates.card_passing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Reduction.candidate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'M8Reduction.dominates' depends on axioms: [propext]
+'M8Reduction.auxiliary_size' depends on axioms: [propext, Quot.sound]
+'M8Reduction.multiple' depends on axioms: [propext, Quot.sound]
+'M8Reduction.minimum_of_bytes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified the formal modules and audited 32 axiom lists.

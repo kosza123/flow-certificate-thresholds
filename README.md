@@ -2,6 +2,8 @@
 
 **Filip Majchrzak** · [Preprint and original certificate](https://github.com/kosza123/flow-certificate-thresholds/releases/tag/m8-15120-v1.0) · 31 December 2026
 
+**Zenodo:** [doi:10.5281/zenodo.25862188](https://doi.org/10.5281/zenodo.25862188) (preprint, complete certificate, checkers and this supplement)
+
 This supplement concerns the minimum least common multiple of a distinct covering system of the integers with smallest modulus 8. The preprint gives a computer-assisted exclusion of 15,120. **The complete certificate passed a new replay in Lean 4.** The kernel proofs establish the underlying rules and the implications below. The final minimum of 20,160 still has explicit hypotheses in Lean.
 
 [Formal check log](evidence/formal.txt) · [Full replay result](evidence/replay.txt) · [Rejection tests](evidence/rejections.txt) · [Final statements](M8Lean.lean)

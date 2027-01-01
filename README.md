@@ -2,6 +2,8 @@
 
 **Filip Majchrzak** · [ORCID](https://orcid.org/0009-0007-3475-8900) · 31 December 2026 · Preprint v1.0
 
+**Zenodo:** [doi:10.5281/zenodo.25862188](https://doi.org/10.5281/zenodo.25862188) (preprint, complete certificate, checkers and Lean supplement)
+
 [Read the paper](M8-15120.pdf) · [Download the full verification package](https://github.com/kosza123/flow-certificate-thresholds/archive/refs/tags/m8-15120-v1.0.zip)
 
 The paper gives a computer-assisted exclusion of period **15,120**. No choice of one congruence for each divisor of 15,120 that is at least 8 covers all the integers. Translation normalizes the congruence modulo 8 to zero. The certificate checks every remaining branch from that single starting condition.
